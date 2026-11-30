@@ -1,0 +1,1325 @@
+{
+ "versi": 1,
+ "rate": 0.22,
+ "cheapCost": 0.3,
+ "cheapPairs": [
+  [
+   "b",
+   "p"
+  ],
+  [
+   "d",
+   "t"
+  ],
+  [
+   "dʒ",
+   "tʃ"
+  ],
+  [
+   "e",
+   "ə"
+  ],
+  [
+   "h",
+   "ʔ"
+  ],
+  [
+   "k",
+   "ɡ"
+  ],
+  [
+   "k",
+   "ʔ"
+  ]
+ ],
+ "bukanFonem": [
+  "",
+  "<blk>",
+  "<sos/eos>",
+  "<unk>",
+  "|",
+  "▁"
+ ],
+ "patterns": [
+  {
+   "ph": [
+    "s",
+    "u",
+    "s",
+    "u"
+   ],
+   "kind": "item",
+   "value": "susu",
+   "src": "susu"
+  },
+  {
+   "ph": [
+    "s",
+    "u",
+    "s",
+    "u",
+    "k",
+    "o",
+    "t",
+    "a",
+    "k"
+   ],
+   "kind": "item",
+   "value": "susu",
+   "src": "susu kotak"
+  },
+  {
+   "ph": [
+    "t",
+    "ə",
+    "l",
+    "u",
+    "r"
+   ],
+   "kind": "item",
+   "value": "telur",
+   "src": "telur"
+  },
+  {
+   "ph": [
+    "t",
+    "ə",
+    "l",
+    "o",
+    "r"
+   ],
+   "kind": "item",
+   "value": "telur",
+   "src": "telor"
+  },
+  {
+   "ph": [
+    "b",
+    "a",
+    "j",
+    "a",
+    "m"
+   ],
+   "kind": "item",
+   "value": "bayam",
+   "src": "bayam"
+  },
+  {
+   "ph": [
+    "b",
+    "a",
+    "j",
+    "ə",
+    "m"
+   ],
+   "kind": "item",
+   "value": "bayam",
+   "src": "bayem"
+  },
+  {
+   "ph": [
+    "tʃ",
+    "a",
+    "b",
+    "a",
+    "ʔ",
+    "i"
+   ],
+   "kind": "item",
+   "value": "cabai",
+   "src": "cabai"
+  },
+  {
+   "ph": [
+    "tʃ",
+    "a",
+    "b",
+    "e"
+   ],
+   "kind": "item",
+   "value": "cabai",
+   "src": "cabe"
+  },
+  {
+   "ph": [
+    "l",
+    "o",
+    "m",
+    "b",
+    "o",
+    "k"
+   ],
+   "kind": "item",
+   "value": "cabai",
+   "src": "lombok"
+  },
+  {
+   "ph": [
+    "tʃ",
+    "a",
+    "b",
+    "a",
+    "ʔ",
+    "i",
+    "m",
+    "e",
+    "r",
+    "a",
+    "h"
+   ],
+   "kind": "item",
+   "value": "cabai",
+   "src": "cabai merah"
+  },
+  {
+   "ph": [
+    "tʃ",
+    "a",
+    "b",
+    "e",
+    "m",
+    "e",
+    "r",
+    "a",
+    "h"
+   ],
+   "kind": "item",
+   "value": "cabai",
+   "src": "cabe merah"
+  },
+  {
+   "ph": [
+    "b",
+    "a",
+    "w",
+    "a",
+    "ŋ",
+    "m",
+    "e",
+    "r",
+    "a",
+    "h"
+   ],
+   "kind": "item",
+   "value": "bawang merah",
+   "src": "bawang merah"
+  },
+  {
+   "ph": [
+    "b",
+    "a",
+    "w",
+    "a",
+    "ŋ",
+    "a",
+    "b",
+    "a",
+    "ŋ"
+   ],
+   "kind": "item",
+   "value": "bawang merah",
+   "src": "bawang abang"
+  },
+  {
+   "ph": [
+    "b",
+    "a",
+    "w",
+    "a",
+    "ŋ",
+    "p",
+    "u",
+    "t",
+    "i",
+    "h"
+   ],
+   "kind": "item",
+   "value": "bawang putih",
+   "src": "bawang putih"
+  },
+  {
+   "ph": [
+    "b",
+    "a",
+    "w",
+    "a",
+    "ŋ",
+    "b",
+    "o",
+    "m",
+    "b",
+    "a",
+    "j"
+   ],
+   "kind": "item",
+   "value": "bawang bombay",
+   "src": "bawang bombay"
+  },
+  {
+   "ph": [
+    "b",
+    "o",
+    "m",
+    "b",
+    "a",
+    "j"
+   ],
+   "kind": "item",
+   "value": "bawang bombay",
+   "src": "bombay"
+  },
+  {
+   "ph": [
+    "b",
+    "a",
+    "w",
+    "a",
+    "ŋ",
+    "b",
+    "o",
+    "m",
+    "b",
+    "a",
+    "ʔ",
+    "i"
+   ],
+   "kind": "item",
+   "value": "bawang bombay",
+   "src": "bawang bombai"
+  },
+  {
+   "ph": [
+    "m",
+    "i",
+    "ɲ",
+    "a",
+    "k",
+    "ɡ",
+    "o",
+    "r",
+    "e",
+    "ŋ"
+   ],
+   "kind": "item",
+   "value": "minyak goreng",
+   "src": "minyak goreng"
+  },
+  {
+   "ph": [
+    "m",
+    "i",
+    "ɡ",
+    "o",
+    "r"
+   ],
+   "kind": "item",
+   "value": "minyak goreng",
+   "src": "migor"
+  },
+  {
+   "ph": [
+    "ɡ",
+    "u",
+    "l",
+    "a",
+    "p",
+    "a",
+    "s",
+    "i",
+    "r"
+   ],
+   "kind": "item",
+   "value": "gula pasir",
+   "src": "gula pasir"
+  },
+  {
+   "ph": [
+    "ɡ",
+    "u",
+    "l",
+    "p",
+    "a",
+    "s"
+   ],
+   "kind": "item",
+   "value": "gula pasir",
+   "src": "gulpas"
+  },
+  {
+   "ph": [
+    "ɡ",
+    "u",
+    "l",
+    "a",
+    "m",
+    "e",
+    "r",
+    "a",
+    "h"
+   ],
+   "kind": "item",
+   "value": "gula merah",
+   "src": "gula merah"
+  },
+  {
+   "ph": [
+    "m",
+    "i",
+    "ʔ",
+    "e",
+    "i",
+    "n",
+    "s",
+    "t",
+    "a",
+    "n"
+   ],
+   "kind": "item",
+   "value": "mie instan",
+   "src": "mie instan"
+  },
+  {
+   "ph": [
+    "m",
+    "i",
+    "i",
+    "n",
+    "s",
+    "t",
+    "a",
+    "n"
+   ],
+   "kind": "item",
+   "value": "mie instan",
+   "src": "mi instan"
+  },
+  {
+   "ph": [
+    "i",
+    "n",
+    "d",
+    "o",
+    "m",
+    "i",
+    "ʔ",
+    "e"
+   ],
+   "kind": "item",
+   "value": "mie instan",
+   "src": "indomie"
+  },
+  {
+   "ph": [
+    "t",
+    "i",
+    "m",
+    "u",
+    "n"
+   ],
+   "kind": "item",
+   "value": "timun",
+   "src": "timun"
+  },
+  {
+   "ph": [
+    "m",
+    "ə",
+    "n",
+    "t",
+    "i",
+    "m",
+    "u",
+    "n"
+   ],
+   "kind": "item",
+   "value": "timun",
+   "src": "mentimun"
+  },
+  {
+   "ph": [
+    "k",
+    "o",
+    "l"
+   ],
+   "kind": "item",
+   "value": "kol",
+   "src": "kol"
+  },
+  {
+   "ph": [
+    "k",
+    "u",
+    "b",
+    "i",
+    "s"
+   ],
+   "kind": "item",
+   "value": "kol",
+   "src": "kubis"
+  },
+  {
+   "ph": [
+    "r",
+    "o",
+    "t",
+    "i"
+   ],
+   "kind": "item",
+   "value": "roti",
+   "src": "roti"
+  },
+  {
+   "ph": [
+    "t",
+    "o",
+    "m",
+    "a",
+    "t"
+   ],
+   "kind": "item",
+   "value": "tomat",
+   "src": "tomat"
+  },
+  {
+   "ph": [
+    "w",
+    "o",
+    "r",
+    "t",
+    "ə",
+    "l"
+   ],
+   "kind": "item",
+   "value": "wortel",
+   "src": "wortel"
+  },
+  {
+   "ph": [
+    "t",
+    "e",
+    "m",
+    "p",
+    "e"
+   ],
+   "kind": "item",
+   "value": "tempe",
+   "src": "tempe"
+  },
+  {
+   "ph": [
+    "t",
+    "a",
+    "h",
+    "u"
+   ],
+   "kind": "item",
+   "value": "tahu",
+   "src": "tahu"
+  },
+  {
+   "ph": [
+    "k",
+    "ə",
+    "n",
+    "t",
+    "a",
+    "ŋ"
+   ],
+   "kind": "item",
+   "value": "kentang",
+   "src": "kentang"
+  },
+  {
+   "ph": [
+    "a",
+    "j",
+    "a",
+    "m"
+   ],
+   "kind": "item",
+   "value": "ayam",
+   "src": "ayam"
+  },
+  {
+   "ph": [
+    "k",
+    "a",
+    "ŋ",
+    "k",
+    "u",
+    "ŋ"
+   ],
+   "kind": "item",
+   "value": "kangkung",
+   "src": "kangkung"
+  },
+  {
+   "ph": [
+    "dʒ",
+    "ə",
+    "r",
+    "u",
+    "k"
+   ],
+   "kind": "item",
+   "value": "jeruk",
+   "src": "jeruk"
+  },
+  {
+   "ph": [
+    "d",
+    "a",
+    "ɡ",
+    "i",
+    "ŋ",
+    "s",
+    "a",
+    "p",
+    "i"
+   ],
+   "kind": "item",
+   "value": "daging sapi",
+   "src": "daging sapi"
+  },
+  {
+   "ph": [
+    "i",
+    "k",
+    "a",
+    "n"
+   ],
+   "kind": "item",
+   "value": "ikan",
+   "src": "ikan"
+  },
+  {
+   "ph": [
+    "u",
+    "d",
+    "a",
+    "ŋ"
+   ],
+   "kind": "item",
+   "value": "udang",
+   "src": "udang"
+  },
+  {
+   "ph": [
+    "b",
+    "ə",
+    "r",
+    "a",
+    "s"
+   ],
+   "kind": "item",
+   "value": "beras",
+   "src": "beras"
+  },
+  {
+   "ph": [
+    "ɡ",
+    "a",
+    "r",
+    "a",
+    "m"
+   ],
+   "kind": "item",
+   "value": "garam",
+   "src": "garam"
+  },
+  {
+   "ph": [
+    "k",
+    "e",
+    "tʃ",
+    "a",
+    "p",
+    "m",
+    "a",
+    "n",
+    "i",
+    "s"
+   ],
+   "kind": "item",
+   "value": "kecap manis",
+   "src": "kecap manis"
+  },
+  {
+   "ph": [
+    "k",
+    "e",
+    "tʃ",
+    "a",
+    "p",
+    "a",
+    "s",
+    "i",
+    "n"
+   ],
+   "kind": "item",
+   "value": "kecap asin",
+   "src": "kecap asin"
+  },
+  {
+   "ph": [
+    "s",
+    "a",
+    "n",
+    "t",
+    "a",
+    "n"
+   ],
+   "kind": "item",
+   "value": "santan",
+   "src": "santan"
+  },
+  {
+   "ph": [
+    "t",
+    "ə",
+    "p",
+    "u",
+    "ŋ",
+    "b",
+    "ə",
+    "r",
+    "a",
+    "s"
+   ],
+   "kind": "item",
+   "value": "tepung beras",
+   "src": "tepung beras"
+  },
+  {
+   "ph": [
+    "t",
+    "ə",
+    "p",
+    "u",
+    "ŋ",
+    "t",
+    "ə",
+    "r",
+    "i",
+    "ɡ",
+    "u"
+   ],
+   "kind": "item",
+   "value": "tepung terigu",
+   "src": "tepung terigu"
+  },
+  {
+   "ph": [
+    "t",
+    "ə",
+    "r",
+    "i",
+    "ɡ",
+    "u"
+   ],
+   "kind": "item",
+   "value": "tepung terigu",
+   "src": "terigu"
+  },
+  {
+   "ph": [
+    "p",
+    "i",
+    "s",
+    "a",
+    "ŋ"
+   ],
+   "kind": "item",
+   "value": "pisang",
+   "src": "pisang"
+  },
+  {
+   "ph": [
+    "s",
+    "ə",
+    "m",
+    "a",
+    "ŋ",
+    "k",
+    "a"
+   ],
+   "kind": "item",
+   "value": "semangka",
+   "src": "semangka"
+  },
+  {
+   "ph": [
+    "a",
+    "p",
+    "ə",
+    "l"
+   ],
+   "kind": "item",
+   "value": "apel",
+   "src": "apel"
+  },
+  {
+   "ph": [
+    "t",
+    "e",
+    "h",
+    "tʃ",
+    "ə",
+    "l",
+    "u",
+    "p"
+   ],
+   "kind": "item",
+   "value": "teh celup",
+   "src": "teh celup"
+  },
+  {
+   "ph": [
+    "s",
+    "a",
+    "b",
+    "u",
+    "n",
+    "tʃ",
+    "u",
+    "tʃ",
+    "i",
+    "p",
+    "i",
+    "r",
+    "i",
+    "ŋ"
+   ],
+   "kind": "item",
+   "value": "sabun cuci piring",
+   "src": "sabun cuci piring"
+  },
+  {
+   "ph": [
+    "s",
+    "a",
+    "ʔ",
+    "u",
+    "s",
+    "s",
+    "a",
+    "m",
+    "b",
+    "a",
+    "l"
+   ],
+   "kind": "item",
+   "value": "saus sambal",
+   "src": "saus sambal"
+  },
+  {
+   "ph": [
+    "m",
+    "ə",
+    "n",
+    "t",
+    "e",
+    "ɡ",
+    "a"
+   ],
+   "kind": "item",
+   "value": "mentega",
+   "src": "mentega"
+  },
+  {
+   "ph": [
+    "a",
+    "ʔ",
+    "i",
+    "r",
+    "m",
+    "i",
+    "n",
+    "e",
+    "r",
+    "a",
+    "l"
+   ],
+   "kind": "item",
+   "value": "air mineral",
+   "src": "air mineral"
+  },
+  {
+   "ph": [
+    "k",
+    "o",
+    "p",
+    "i"
+   ],
+   "kind": "item",
+   "value": "kopi",
+   "src": "kopi"
+  },
+  {
+   "ph": [
+    "dʒ",
+    "a",
+    "h",
+    "e"
+   ],
+   "kind": "item",
+   "value": "jahe",
+   "src": "jahe"
+  },
+  {
+   "ph": [
+    "k",
+    "u",
+    "ɲ",
+    "i",
+    "t"
+   ],
+   "kind": "item",
+   "value": "kunyit",
+   "src": "kunyit"
+  },
+  {
+   "ph": [
+    "s",
+    "a",
+    "w",
+    "i"
+   ],
+   "kind": "item",
+   "value": "sawi",
+   "src": "sawi"
+  },
+  {
+   "ph": [
+    "b",
+    "r",
+    "o",
+    "k",
+    "o",
+    "l",
+    "i"
+   ],
+   "kind": "item",
+   "value": "brokoli",
+   "src": "brokoli"
+  },
+  {
+   "ph": [
+    "b",
+    "u",
+    "n",
+    "tʃ",
+    "i",
+    "s"
+   ],
+   "kind": "item",
+   "value": "buncis",
+   "src": "buncis"
+  },
+  {
+   "ph": [
+    "s",
+    "i",
+    "r",
+    "u",
+    "p"
+   ],
+   "kind": "item",
+   "value": "sirup",
+   "src": "sirup"
+  },
+  {
+   "ph": [
+    "t",
+    "i",
+    "s",
+    "u"
+   ],
+   "kind": "item",
+   "value": "tisu",
+   "src": "tisu"
+  },
+  {
+   "ph": [
+    "dʒ",
+    "u",
+    "s",
+    "dʒ",
+    "ə",
+    "r",
+    "u",
+    "k"
+   ],
+   "kind": "item",
+   "value": "jus jeruk",
+   "src": "jus jeruk"
+  },
+  {
+   "ph": [
+    "t",
+    "ə",
+    "l",
+    "u",
+    "r",
+    "p",
+    "u",
+    "j",
+    "u",
+    "h"
+   ],
+   "kind": "item",
+   "value": "telur puyuh",
+   "src": "telur puyuh"
+  },
+  {
+   "ph": [
+    "h",
+    "a",
+    "p",
+    "u",
+    "s"
+   ],
+   "kind": "hapus",
+   "value": "hapus",
+   "src": "hapus"
+  },
+  {
+   "ph": [
+    "b",
+    "a",
+    "t",
+    "a",
+    "l"
+   ],
+   "kind": "hapus",
+   "value": "batal",
+   "src": "batal"
+  },
+  {
+   "ph": [
+    "ŋ",
+    "ɡ",
+    "a",
+    "k",
+    "dʒ",
+    "a",
+    "d",
+    "i"
+   ],
+   "kind": "hapus",
+   "value": "nggak jadi",
+   "src": "nggak jadi"
+  },
+  {
+   "ph": [
+    "ɡ",
+    "a",
+    "k",
+    "dʒ",
+    "a",
+    "d",
+    "i"
+   ],
+   "kind": "hapus",
+   "value": "gak jadi",
+   "src": "gak jadi"
+  },
+  {
+   "ph": [
+    "ɡ",
+    "a",
+    "dʒ",
+    "a",
+    "d",
+    "i"
+   ],
+   "kind": "hapus",
+   "value": "ga jadi",
+   "src": "ga jadi"
+  },
+  {
+   "ph": [
+    "ə",
+    "ŋ",
+    "ɡ",
+    "a",
+    "k",
+    "dʒ",
+    "a",
+    "d",
+    "i"
+   ],
+   "kind": "hapus",
+   "value": "enggak jadi",
+   "src": "enggak jadi"
+  },
+  {
+   "ph": [
+    "ɡ",
+    "a",
+    "k",
+    "u",
+    "s",
+    "a",
+    "h"
+   ],
+   "kind": "hapus",
+   "value": "gak usah",
+   "src": "gak usah"
+  },
+  {
+   "ph": [
+    "ŋ",
+    "ɡ",
+    "a",
+    "k",
+    "u",
+    "s",
+    "a",
+    "h"
+   ],
+   "kind": "hapus",
+   "value": "nggak usah",
+   "src": "nggak usah"
+  },
+  {
+   "ph": [
+    "ɡ",
+    "a",
+    "u",
+    "s",
+    "a",
+    "h"
+   ],
+   "kind": "hapus",
+   "value": "ga usah",
+   "src": "ga usah"
+  },
+  {
+   "ph": [
+    "ə",
+    "ŋ",
+    "ɡ",
+    "a",
+    "k",
+    "u",
+    "s",
+    "a",
+    "h"
+   ],
+   "kind": "hapus",
+   "value": "enggak usah",
+   "src": "enggak usah"
+  },
+  {
+   "ph": [
+    "dʒ",
+    "a",
+    "ŋ",
+    "a",
+    "n",
+    "dʒ",
+    "a",
+    "d",
+    "i"
+   ],
+   "kind": "hapus",
+   "value": "jangan jadi",
+   "src": "jangan jadi"
+  },
+  {
+   "ph": [
+    "s",
+    "u",
+    "d",
+    "a",
+    "h"
+   ],
+   "kind": "centang",
+   "value": "sudah",
+   "src": "sudah"
+  },
+  {
+   "ph": [
+    "u",
+    "d",
+    "a",
+    "h"
+   ],
+   "kind": "centang",
+   "value": "udah",
+   "src": "udah"
+  },
+  {
+   "ph": [
+    "u",
+    "d",
+    "h"
+   ],
+   "kind": "centang",
+   "value": "udh",
+   "src": "udh"
+  },
+  {
+   "ph": [
+    "tʃ",
+    "e",
+    "n",
+    "t",
+    "a",
+    "ŋ"
+   ],
+   "kind": "centang",
+   "value": "centang",
+   "src": "centang"
+  },
+  {
+   "ph": [
+    "tʃ",
+    "ə",
+    "k",
+    "l",
+    "i",
+    "s"
+   ],
+   "kind": "centang",
+   "value": "ceklis",
+   "src": "ceklis"
+  },
+  {
+   "ph": [
+    "tʃ",
+    "h",
+    "e",
+    "tʃ",
+    "k",
+    "l",
+    "i",
+    "s",
+    "t"
+   ],
+   "kind": "centang",
+   "value": "checklist",
+   "src": "checklist"
+  },
+  {
+   "ph": [
+    "d",
+    "a",
+    "p",
+    "a",
+    "t"
+   ],
+   "kind": "centang",
+   "value": "dapat",
+   "src": "dapat"
+  },
+  {
+   "ph": [
+    "d",
+    "a",
+    "p",
+    "e",
+    "t"
+   ],
+   "kind": "centang",
+   "value": "dapet",
+   "src": "dapet"
+  },
+  {
+   "ph": [
+    "a",
+    "m",
+    "b",
+    "i",
+    "l"
+   ],
+   "kind": "centang",
+   "value": "ambil",
+   "src": "ambil"
+  },
+  {
+   "ph": [
+    "d",
+    "i",
+    "ʔ",
+    "a",
+    "m",
+    "b",
+    "i",
+    "l"
+   ],
+   "kind": "centang",
+   "value": "diambil",
+   "src": "diambil"
+  },
+  {
+   "ph": [
+    "k",
+    "ə",
+    "r",
+    "a",
+    "n",
+    "dʒ",
+    "a",
+    "ŋ"
+   ],
+   "kind": "centang",
+   "value": "keranjang",
+   "src": "keranjang"
+  },
+  {
+   "ph": [
+    "t",
+    "r",
+    "o",
+    "l",
+    "i"
+   ],
+   "kind": "centang",
+   "value": "troli",
+   "src": "troli"
+  },
+  {
+   "ph": [
+    "t",
+    "r",
+    "o",
+    "l",
+    "l",
+    "e",
+    "j"
+   ],
+   "kind": "centang",
+   "value": "trolley",
+   "src": "trolley"
+  },
+  {
+   "ph": [
+    "b",
+    "e",
+    "r",
+    "e",
+    "s"
+   ],
+   "kind": "centang",
+   "value": "beres",
+   "src": "beres"
+  },
+  {
+   "ph": [
+    "s",
+    "ə",
+    "l",
+    "ə",
+    "s",
+    "a",
+    "ʔ",
+    "i"
+   ],
+   "kind": "centang",
+   "value": "selesai",
+   "src": "selesai"
+  }
+ ]
+}
