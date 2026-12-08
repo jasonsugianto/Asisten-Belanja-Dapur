@@ -26,6 +26,7 @@ Hasil akhir (80 rekaman uji, detail di [`dokumentasi_hasil.md`](dokumentasi_hasi
 | Tujuan | Baca / jalankan |
 |---|---|
 | Melihat hasil perbandingan model | [`dokumentasi_hasil.md`](dokumentasi_hasil.md) |
+| Laporan teknis lengkap | [`laporan_teknis.md`](laporan_teknis.md) |
 | Menjalankan web di laptop / deploy | [`PANDUAN_WEB.md`](PANDUAN_WEB.md) |
 | Melatih ulang M1 (Colab) | [`PANDUAN_FINETUNE_M1.md`](PANDUAN_FINETUNE_M1.md) |
 | Mengulang evaluasi dari hasil yang sudah ada | Bagian [Evaluasi](#6-evaluasi-dan-dokumentasi) di bawah |
@@ -46,6 +47,7 @@ Asisten-Belanja-Dapur/
 ├── PANDUAN_FINETUNE_M1.md     ← langkah Colab untuk fine-tune M1
 ├── PANDUAN_WEB.md             ← langkah build WASM, Hugging Face, Vercel
 ├── dokumentasi_hasil.md       ← laporan hasil (dibuat buat_dokumentasi.py)
+├── laporan_teknis.md          ← laporan teknis (struktur 8 bab)
 │
 ├── naskah_asli.csv            ← naskah 80 kalimat (ekspor Google Sheet)
 ├── script.csv                 ← naskah bersih: id, jenis, transcript, items
