@@ -43,21 +43,21 @@ prep = lambda r: {"gold_intent": r["jenis"], "pred_intent": r["pred_intent"], "g
 benar = lambda r: r["jenis"] == r["pred_intent"] and sets(r["gold_items"]) == sets(r["pred_items"])
 esc = lambda t: (t or "").replace("|", "\\|")
 L = []
-L.append(f"# Dokumentasi Hasil Uji Empat Model\n\nDibuat otomatis {datetime.datetime.now():%Y-%m-%d %H:%M}. "
-         f"Semua model dievaluasi pada **{len(kunci)} rekaman uji yang sama** (pembicara dan kalimat yang belum dilihat model yang dilatih).\n")
+L.append(f"# Dokumentasi Hasil Uji Empat Model\n\nBerkas ini dibuat oleh `buat_dokumentasi.py` pada {datetime.datetime.now():%Y-%m-%d %H:%M}. "
+         f"Keempat model diuji pada **{len(kunci)} rekaman uji yang sama**, yaitu pasangan pembicara dan kalimat yang tidak pernah dipakai saat pelatihan.\n")
 
 L.append("## 1. Ringkasan metrik\n")
 L.append("| Model | Item F1 | Presisi | Recall | Intent | Kalimat benar | Latensi p50 / p95 (ms) |\n|---|---|---|---|---|---|---|")
 for m in ada:
     rows = [data[m][k] for k in kunci]; s = score([prep(r) for r in rows]); lt = latency_stats([float(r["latency_ms"]) for r in rows])
     L.append(f"| {NAMA[m]} | {s['item_F1']:.3f} | {s['item_P']:.3f} | {s['item_R']:.3f} | {s['intent_acc']:.1%} | {s['kalimat_benar']:.1%} | {lt['p50']:.0f} / {lt['p95']:.0f} |")
-L.append("\nCatatan latensi: ditulis apa adanya dari berkas hasil (M2 diukur di CPU Colab; model lain di laptop). "
-         "M1 dan M3 streaming: dihitung sejak potongan audio terakhir diterima; M0 dan M2: waktu memproses seluruh kalimat. "
-         "Lihat bagian keterbatasan.\n")
+L.append("\nTentang latensi: angkanya diambil langsung dari berkas hasil. M2 diukur di CPU Colab, model lainnya di laptop. "
+         "Untuk M1 dan M3 (streaming), latensi dihitung sejak potongan audio terakhir masuk. Untuk M0 dan M2, latensi adalah "
+         "waktu memproses satu kalimat utuh. Penjelasan lebih lanjut ada di bagian keterbatasan.\n")
 if "M1z" in ada and "M1" in ada:
-    L.append("Catatan M1: kedua baris memakai model Zipformer fonem yang sama dan NLU fonem bawaan. Baris fine-tune dilatih "
-             "dengan pembagian `splits.json` (5 putaran, sama dengan M2/M3), sehingga pembicara dan kalimat uji tidak "
-             "dilihat saat pelatihan.\n")
+    L.append("Tentang M1: kedua baris M1 berasal dari model Zipformer fonem yang sama dengan NLU fonem bawaan. Versi fine-tune "
+             "dilatih mengikuti pembagian `splits.json` (5 putaran, sama seperti M2 dan M3), jadi pembicara dan kalimat uji "
+             "tidak ikut terlihat waktu pelatihan.\n")
 
 L.append("## 2. Akurasi per jenis perintah (kalimat benar)\n")
 L.append("| Model | tambah | centang | hapus |\n|---|---|---|---|")
@@ -76,8 +76,8 @@ for m in ada:
     L.append(f"- **{NAMA[m]}**: " + (", ".join(f"{n} ({c})" for n, c in miss.most_common(6)) or "tidak ada"))
 
 L.append("\n## 4. Contoh keluaran per model\n")
-L.append("Setiap contoh menampilkan **keluaran mentah model**, lalu **hasil setelah pencocokan** (intent dan barang). "
-         "Tanda ✓ berarti intent dan seluruh barang benar.\n")
+L.append("Tiap contoh memperlihatkan **keluaran mentah model** dan **hasil setelah pencocokan** (intent dan barang). "
+         "Tanda ✓ artinya intent dan semua barangnya benar.\n")
 rng = random.Random(0); pilih = []
 for j, n in (("tambah", 0.5), ("centang", 0.375), ("hapus", 0.125)):
     pool = [k for k in kunci if data[ada[0]][k]["jenis"] == j]; rng.shuffle(pool)
@@ -91,22 +91,22 @@ for k in pilih:
         r = data[m][k]
         L.append(f"| {m} | `{esc(r.get(RAW[m], ''))[:140]}` | {r['pred_intent']} | {', '.join(sorted(sets(r['pred_items']))) or '-'} | {'✓' if benar(r) else '✗'} |")
     L.append("")
-L.append("Jenis keluaran mentah: " + "; ".join(f"{m} = {JENIS_RAW[m]}" for m in ada) + ".\n")
+L.append("Arti keluaran mentah: " + "; ".join(f"{m} = {JENIS_RAW[m]}" for m in ada) + ".\n")
 
-L.append("## 5. Kasus ringkas\n")
+L.append("## 5. Rangkuman kasus\n")
 sem = sum(all(benar(data[m][k]) for m in ada) for k in kunci); nol = sum(not any(benar(data[m][k]) for m in ada) for k in kunci)
 L.append(f"- Kalimat yang benar di **semua** model: {sem} dari {len(kunci)}\n- Kalimat yang salah di **semua** model: {nol} dari {len(kunci)}")
 if "M2" in ada:
     hanya = sum(benar(data["M2"][k]) and not any(benar(data[m][k]) for m in ada if m != "M2") for k in kunci)
-    L.append(f"- Kalimat yang hanya benar di M2: {hanya}")
+    L.append(f"- Kalimat yang hanya dikenali benar oleh M2: {hanya}")
 
-L.append("\n## 6. Keterbatasan yang perlu disebut\n")
-L.append("- Set uji hanya 80 rekaman; selisih kecil antar model tidak pasti.\n"
-         "- Naskah (pola kalimat dan 50 barang) sama untuk data latih dan uji; hasil berlaku untuk domain tertutup ini.\n"
-         "- Latensi tidak diukur pada satu mesin yang sama untuk semua model; latensi M2 di Colab jauh di atas laptop.\n"
-         "- Latensi belum termasuk waktu NLU (kecuali M3) dan deteksi akhir ucapan (VAD/endpoint) yang dibutuhkan aplikasi nyata.\n"
-         "- Pencocokan teks/fonem ke barang dirancang setelah melihat kesalahan pada data yang sama (M0 dan M1 sedikit optimistis).\n"
-         "- Belum diuji: noise, perangkat target (HP), barang di luar 50 item.")
+L.append("\n## 6. Keterbatasan\n")
+L.append("- Data uji cuma 80 rekaman, jadi selisih kecil antarmodel belum bisa dipastikan.\n"
+         "- Naskahnya (pola kalimat dan 50 barang) sama di data latih dan data uji, sehingga hasil ini hanya berlaku untuk domain tertutup ini.\n"
+         "- Latensi tidak diukur di mesin yang sama untuk semua model. M2 diukur di Colab dan angkanya jauh di atas laptop.\n"
+         "- Latensi belum mencakup waktu NLU (kecuali M3) dan deteksi akhir ucapan (VAD/endpoint) yang tetap diperlukan di aplikasi sungguhan.\n"
+         "- Aturan pencocokan teks/fonem ke barang disusun setelah melihat kesalahan di data yang sama, jadi hasil M0 dan M1 agak optimistis.\n"
+         "- Yang belum diuji: kondisi bising, perangkat target (HP), dan barang di luar 50 item.")
 open(a.keluar, "w", encoding="utf-8").write("\n".join(L) + "\n")
 
 with open("perbandingan_80.csv", "w", newline="", encoding="utf-8-sig") as f:

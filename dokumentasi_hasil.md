@@ -1,6 +1,6 @@
 # Dokumentasi Hasil Uji Empat Model
 
-Dibuat otomatis 2026-11-28 15:20. Semua model dievaluasi pada **80 rekaman uji yang sama** (pembicara dan kalimat yang belum dilihat model yang dilatih).
+Berkas ini dibuat oleh `buat_dokumentasi.py` pada 2026-11-28 15:20. Keempat model diuji pada **80 rekaman uji yang sama**, yaitu pasangan pembicara dan kalimat yang tidak pernah dipakai saat pelatihan.
 
 ## 1. Ringkasan metrik
 
@@ -12,9 +12,9 @@ Dibuat otomatis 2026-11-28 15:20. Semua model dievaluasi pada **80 rekaman uji y
 | M2 wav2vec2 XLS-R Indonesia (fine-tune) | 0.986 | 0.994 | 0.978 | 98.8% | 93.8% | 1761 / 3113 |
 | M3 BC-ResNet (kosakata tertutup) | 0.241 | 0.194 | 0.317 | 47.5% | 0.0% | 9 / 12 |
 
-Catatan latensi: ditulis apa adanya dari berkas hasil (M2 diukur di CPU Colab; model lain di laptop). M1 dan M3 streaming: dihitung sejak potongan audio terakhir diterima; M0 dan M2: waktu memproses seluruh kalimat. Lihat bagian keterbatasan.
+Tentang latensi: angkanya diambil langsung dari berkas hasil. M2 diukur di CPU Colab, model lainnya di laptop. Untuk M1 dan M3 (streaming), latensi dihitung sejak potongan audio terakhir masuk. Untuk M0 dan M2, latensi adalah waktu memproses satu kalimat utuh. Penjelasan lebih lanjut ada di bagian keterbatasan.
 
-Catatan M1: kedua baris memakai model Zipformer fonem yang sama dan NLU fonem bawaan. Baris fine-tune dilatih dengan pembagian `splits.json` (5 putaran, sama dengan M2/M3), sehingga pembicara dan kalimat uji tidak dilihat saat pelatihan.
+Tentang M1: kedua baris M1 berasal dari model Zipformer fonem yang sama dengan NLU fonem bawaan. Versi fine-tune dilatih mengikuti pembagian `splits.json` (5 putaran, sama seperti M2 dan M3), jadi pembicara dan kalimat uji tidak ikut terlihat waktu pelatihan.
 
 ## 2. Akurasi per jenis perintah (kalimat benar)
 
@@ -36,7 +36,7 @@ Catatan M1: kedua baris memakai model Zipformer fonem yang sama dan NLU fonem ba
 
 ## 4. Contoh keluaran per model
 
-Setiap contoh menampilkan **keluaran mentah model**, lalu **hasil setelah pencocokan** (intent dan barang). Tanda ✓ berarti intent dan seluruh barang benar.
+Tiap contoh memperlihatkan **keluaran mentah model** dan **hasil setelah pencocokan** (intent dan barang). Tanda ✓ artinya intent dan semua barangnya benar.
 
 ### spk01 kalimat 2 (tambah)
 
@@ -142,19 +142,19 @@ Setiap contoh menampilkan **keluaran mentah model**, lalu **hasil setelah pencoc
 | M2 | `batal air mineral sama jus jeruk` | hapus | air mineral, jus jeruk | ✓ |
 | M3 | `air mineral(0.76) centang(0.42)` | centang | air mineral | ✗ |
 
-Jenis keluaran mentah: M0 = teks Whisper; M1z = urutan fonem; M1 = urutan fonem; M2 = teks CTC; M3 = kata kunci terdeteksi (probabilitas).
+Arti keluaran mentah: M0 = teks Whisper; M1z = urutan fonem; M1 = urutan fonem; M2 = teks CTC; M3 = kata kunci terdeteksi (probabilitas).
 
-## 5. Kasus ringkas
+## 5. Rangkuman kasus
 
 - Kalimat yang benar di **semua** model: 0 dari 80
 - Kalimat yang salah di **semua** model: 3 dari 80
-- Kalimat yang hanya benar di M2: 6
+- Kalimat yang hanya dikenali benar oleh M2: 6
 
-## 6. Keterbatasan yang perlu disebut
+## 6. Keterbatasan
 
-- Set uji hanya 80 rekaman; selisih kecil antar model tidak pasti.
-- Naskah (pola kalimat dan 50 barang) sama untuk data latih dan uji; hasil berlaku untuk domain tertutup ini.
-- Latensi tidak diukur pada satu mesin yang sama untuk semua model; latensi M2 di Colab jauh di atas laptop.
-- Latensi belum termasuk waktu NLU (kecuali M3) dan deteksi akhir ucapan (VAD/endpoint) yang dibutuhkan aplikasi nyata.
-- Pencocokan teks/fonem ke barang dirancang setelah melihat kesalahan pada data yang sama (M0 dan M1 sedikit optimistis).
-- Belum diuji: noise, perangkat target (HP), barang di luar 50 item.
+- Data uji cuma 80 rekaman, jadi selisih kecil antarmodel belum bisa dipastikan.
+- Naskahnya (pola kalimat dan 50 barang) sama di data latih dan data uji, sehingga hasil ini hanya berlaku untuk domain tertutup ini.
+- Latensi tidak diukur di mesin yang sama untuk semua model. M2 diukur di Colab dan angkanya jauh di atas laptop.
+- Latensi belum mencakup waktu NLU (kecuali M3) dan deteksi akhir ucapan (VAD/endpoint) yang tetap diperlukan di aplikasi sungguhan.
+- Aturan pencocokan teks/fonem ke barang disusun setelah melihat kesalahan di data yang sama, jadi hasil M0 dan M1 agak optimistis.
+- Yang belum diuji: kondisi bising, perangkat target (HP), dan barang di luar 50 item.

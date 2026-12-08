@@ -1,6 +1,6 @@
 """M1 fine-tune: Zipformer streaming fonem (bookbot, resep icefall pruned_transducer_stateless7_streaming)
 dilatih lanjut dengan data Anda. Pembagian: splits.json (sama dengan M2/M3: uji = pembicara baru DAN kalimat baru).
-Jalankan di GPU (Colab). Langkah lengkap: PANDUAN_FINETUNE_M1.md
+Jalankan di GPU (Colab). Langkah lengkap: DOKUMENTASI_FINETUNE_M1.md
 
   python latih_m1.py --resep $RESEP --cek          <- 1. cek arsitektur cocok dengan checkpoint (tanpa melatih)
   python latih_m1.py --resep $RESEP --uji-cepat    <- 2. jalur kode lengkap, 5 epoch, data kecil
@@ -37,7 +37,7 @@ try:
     from lhotse import Fbank, FbankConfig
     from g2p_id import G2p
 except ImportError as e:
-    raise SystemExit(f"Paket belum terpasang ({e}). Lihat bagian instalasi di PANDUAN_FINETUNE_M1.md")
+    raise SystemExit(f"Paket belum terpasang ({e}). Lihat bagian instalasi di DOKUMENTASI_FINETUNE_M1.md")
 
 resep = Path(a.resep).resolve()
 if not (resep / "train.py").exists():

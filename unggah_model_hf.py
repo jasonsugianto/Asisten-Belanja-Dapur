@@ -2,7 +2,7 @@
   hf auth login                     (sekali; token dengan izin "Write")
   python unggah_model_hf.py --repo <user>/trolleytalk-m1
 Bawaan --fold 2: putaran dengan loss val terendah (0,146). Repo dibuat publik supaya browser bisa
-mengunduh tanpa login. Berkas WebAssembly (.data) diunggah belakangan dari Colab (PANDUAN_WEB.md)."""
+mengunduh tanpa login. Berkas WebAssembly (.data) diunggah belakangan dari Colab (DOKUMENTASI_WEB.md)."""
 import argparse, json
 from pathlib import Path
 from huggingface_hub import HfApi
