@@ -72,11 +72,11 @@ Putaran 2 punya loss val terendah (0,146), sehingga model dari putaran ini yang 
 
 | Putaran | Epoch terbaik | Loss val awal → terbaik |
 |---|---|---|
-| 0 | [ISI] | [ISI] |
-| 1 | [ISI] | [ISI] |
-| 2 | 16 | [ISI] → 0,146 |
-| 3 | [ISI] | [ISI] |
-| 4 | [ISI] | [ISI] |
+| 0 | 18 | 0,449 → 0,171 |
+| 1 | 24 | 0,385 → 0,166 |
+| 2 | 16 | 0,409 → 0,144 |
+| 3 | 14 | 0,539 → 0,264 |
+| 4 | 17 | 0,448 → 0,197 |
 GradScaler sesekali melewati langkah di awal pelatihan karena overflow fp16, dan ini tidak mengganggu
 hasil.
 

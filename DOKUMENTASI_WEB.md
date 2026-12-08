@@ -33,7 +33,7 @@ Write.
 
 | Hal | Nilai |
 |---|---|
-| Repo Hugging Face | [ISI: `<user>/trolleytalk-m1`] |
+| Repo Hugging Face | `kalvaa/trolleytalk-m1` |
 | Visibilitas | Publik, agar browser bisa mengunduh model tanpa login |
 | Isi folder `onnx/` | `encoder-epoch-16-avg-1.int8.onnx`, `decoder-...int8.onnx`, `joiner-...int8.onnx`, `tokens.txt`, `info.json` |
 | Isi folder `wasm/` | `sherpa-onnx-wasm-main-asr.data` (diunggah setelah build, lihat bagian 2) |
@@ -61,14 +61,14 @@ Berkas `.data` diunggah ke folder `wasm/` di repo Hugging Face. Alamat unduhnya 
 `VITE_MODEL_DATA_URL`:
 
 ```
-https://huggingface.co/[ISI: <user>]/trolleytalk-m1/resolve/main/wasm/sherpa-onnx-wasm-main-asr.data
+https://huggingface.co/kalvaa/trolleytalk-m1/resolve/main/wasm/sherpa-onnx-wasm-main-asr.data
 ```
 
 Tiga berkas kecil lainnya (`.js`, `.js`, `.wasm`) diunduh dan dimasukkan ke `web/public/sherpa/`.
 
 ## 3. Uji di laptop
 
-Web dijalankan di laptop dengan Node.js [ISI: versi] dan Vite 7.
+Web dijalankan di laptop dengan Node.js v24.18.0 dan Vite 7.
 
 - `ekspor_nlu_web.py` membuat `web/public/nlu_patterns.json`, berisi fonem setiap barang dan kata perintah
   dari g2p_id.
@@ -76,7 +76,7 @@ Web dijalankan di laptop dengan Node.js [ISI: versi] dan Vite 7.
   0 beda, jadi akurasi dari evaluasi berlaku juga untuk aplikasi.
 - Di dev server lokal, kalimat seperti "Tolong catat susu dan telur", "Telur sudah diambil", dan "Batal beli
   susu" dicoba di Chrome. Hasil percobaan: [ISI].
-- Build produksi (`npm run build`) selesai tanpa error: [ISI: ya/tidak].
+- Build produksi (`npm run build`) selesai tanpa error: ya.
 
 Berkas `web/public/sherpa/`, `web/public/nlu_patterns.json`, dan `web/package-lock.json` di-commit ke repo.
 `.env.local` yang berisi `VITE_MODEL_DATA_URL` tidak ikut karena ada di `.gitignore`.
@@ -93,7 +93,7 @@ Proyek Vercel dibuat dari repo GitHub `Asisten-Belanja-Dapur`.
 | Output | `dist` |
 | Environment variable | `VITE_MODEL_DATA_URL` berisi alamat `.data` di bagian 2 |
 | Branch produksi | `main` |
-| URL produksi | [ISI] |
+| URL produksi | https://asisten-belanja-dapur.vercel.app |
 
 Setiap push ke `main` memicu deployment baru. Nilai `VITE_MODEL_DATA_URL` dimasukkan ke kode saat build,
 jadi perubahan nilainya baru berlaku setelah deploy ulang.

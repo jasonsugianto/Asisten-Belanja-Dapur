@@ -24,7 +24,7 @@ evaluasi dan dokumentasi.
 
 ## Lingkungan
 
-Pelatihan berjalan di Colab dengan GPU T4 (versi torch: [ISI], versi transformers: [ISI]). Repo di-clone dari branch `main`, termasuk `processed/` dan
+Pelatihan berjalan di Colab dengan GPU T4 (versi torch: 2.14.1, versi transformers: [ISI]). Repo di-clone dari branch `main`, termasuk `processed/` dan
 `splits.json`, sehingga tidak ada data yang diunggah terpisah. Paket tambahan yang dipasang hanya
 `transformers` dan `soundfile`, karena PyTorch sudah tersedia di Colab. `cek_processed.py` memastikan
 setiap pembicara punya 80 berkas 16 kHz mono.
@@ -68,11 +68,11 @@ Seed acaknya tetap, tetapi hasil di GPU masih bisa sedikit berbeda dari satu run
 
 | Putaran | Epoch terbaik | CER val terbaik |
 |---|---|---|
-| 0 | [ISI] | [ISI] |
-| 1 | [ISI] | [ISI] |
-| 2 | [ISI] | [ISI] |
-| 3 | [ISI] | [ISI] |
-| 4 | [ISI] | [ISI] |
+| 0 | 13 | 0,031 |
+| 1 | 10 | 0,011 |
+| 2 | 8 | 0,024 |
+| 3 | 11 | 0,032 |
+| 4 | 11 | 0,027 |
 
 Lama pelatihan seluruh putaran: [ISI].
 

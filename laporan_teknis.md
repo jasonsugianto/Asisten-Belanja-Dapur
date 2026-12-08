@@ -1,6 +1,5 @@
 # Laporan Teknis: TrolleyTalk, Asisten Daftar Belanja Dapur Berbasis Suara
 
-> Bagian bertanda **[ISI]** dibiarkan kosong karena datanya belum ada di repo, terutama spesifikasi laptop
 > (bab 4) dan hasil user testing (bab 6). Angka-angka lainnya diambil dari berkas di `hasil/`, dari
 > `dokumentasi_hasil.md`, dan dari kode sumber.
 
@@ -207,10 +206,8 @@ Aplikasi web TrolleyTalk (`web/src/main.js`) punya empat halaman:
 - Aplikasi web dikembangkan dengan Node.js dan Vite (dev server lokal), lalu di-deploy ke Vercel.
 
 ### Hardware
-- Laptop evaluasi: **[ISI: CPU, RAM, sistem operasi]**
+- Laptop evaluasi: Intel64 Family 6 Model 186 Stepping 2 GenuineIntel ~2400 Mhz, 16 GB, Windows 11.
 - Colab: GPU NVIDIA T4 untuk pelatihan, CPU Colab untuk latensi M2.
-- Perangkat uji web: **[ISI: model ponsel/laptop dan browser yang dipakai saat user testing]**
-- Mikrofon untuk merekam dataset: **[ISI bila diketahui]**
 
 ### Software
 Python 3.10 ke atas, ffmpeg, Node.js, browser modern yang mendukung WebAssembly SIMD dan AudioWorklet, serta

@@ -184,7 +184,7 @@ M1 fine-tune ─unggah_model_hf + ekspor_nlu_web─> web/ ─> Vercel
 
 ### Lingkungan
 
-Skrip dijalankan dengan Python [ISI: versi, minimal 3.10] dan `ffmpeg`. Repo ini belum punya
+Skrip dijalankan dengan Python 3.12.4 dan `ffmpeg`. Repo ini belum punya
 `requirements.txt`. Paket yang dipakai di tiap bagian:
 
 | Bagian | Paket |
@@ -194,7 +194,7 @@ Skrip dijalankan dengan Python [ISI: versi, minimal 3.10] dan `ffmpeg`. Repo ini
 | M1 (inferensi, NLU fonem, unduh model) | sherpa-onnx, g2p_id_py, huggingface_hub |
 | M1 (pelatihan di Colab) | torch 2.14.0, k2, icefall, lhotse, onnx, onnxruntime |
 | M2, M3, `potong_kata.py` | torch, transformers |
-| Web | Node.js [ISI: versi], Vite 7 |
+| Web | Node.js v24.18.0, Vite 7 |
 
 Rincian lingkungan pelatihan M1 ada di [`DOKUMENTASI_FINETUNE_M1.md`](DOKUMENTASI_FINETUNE_M1.md).
 
