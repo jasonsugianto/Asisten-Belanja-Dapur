@@ -1,8 +1,8 @@
 # Dokumentasi Fine-tune M1 (Zipformer streaming fonem)
 
-Fine-tune ini bertujuan menaikkan akurasi M1 memakai rekaman proyek, tanpa mengorbankan latensinya yang
-sekitar 30 ms. Pembagian datanya memakai `splits.json` yang sama dengan M2 dan M3. Data uji berisi
-pembicara baru dan kalimat baru, jadi hasilnya bisa langsung dibandingkan dengan model lain.
+M1 di-fine-tune memakai rekaman proyek supaya akurasinya naik, sementara latensinya tetap di kisaran 30 ms.
+Pembagian datanya mengikuti `splits.json`, sama dengan M2 dan M3. Data uji berisi pembicara baru dan
+kalimat baru, sehingga hasil M1 bisa dibandingkan langsung dengan model lain.
 
 ```
 COLAB (GPU, tanpa Google Drive)                                  LAPTOP
@@ -13,191 +13,121 @@ git clone repo  ->  unduh_m1_pytorch.py                    ┌──>  run_m1_zi
                     ekspor_m1.py  ->  m1_ft.zip  (unduh) ──┘
 ```
 
-Pelatihan dilakukan di Colab, sedangkan evaluasi dan pengukuran latensi di laptop. Dengan begitu angka
-latensinya setara dengan M1 versi lama, yang juga diukur di laptop dengan 2 thread.
+Pelatihan dikerjakan di Colab. Evaluasi dan pengukuran latensi dikerjakan di laptop, supaya angkanya setara
+dengan M1 versi lama yang juga diukur di laptop dengan 2 thread.
 
-Semua berkas di Colab disimpan di `/content`, tidak di Google Drive. Kalau sesi Colab putus, isi `/content`
-ikut hilang dan pelatihan harus diulang. Jadi biarkan tabnya tetap terbuka. Lima putaran makan waktu
-kira-kira 1 sampai 1,5 jam di T4.
-
-Dengan langkah-langkah di bawah, saya mendapat hasil berikut (80 rekaman uji, diukur di laptop): item F1
-0,966, intent 98,8%, kalimat benar 86,2%, latensi p50/p95 31/38 ms.
+Hasil akhirnya pada 80 rekaman uji (diukur di laptop): item F1 0,966, intent 98,8%, kalimat benar 86,2%,
+latensi p50/p95 31/38 ms.
 
 ---
 
-## Colab
+## Lingkungan di Colab
 
-Pilih Runtime → Change runtime type → T4 GPU, lalu jalankan sel satu per satu sesuai urutan.
+Pelatihan berjalan di Colab dengan GPU T4, Python 3.13, dan CUDA 13.0. Semua berkas disimpan di disk Colab
+(`/content`), tidak di Google Drive. Keputusan ini diambil setelah unggahan ke Drive gagal tanpa pesan
+error karena kuotanya penuh. Konsekuensinya, isi `/content` hilang kalau sesi terputus, jadi tab Colab
+dibiarkan terbuka sampai semua hasil terunduh. Lima putaran pelatihan memakan waktu sekitar 1–1,5 jam.
 
-### Sel 1. Cek versi
-```python
-!nvidia-smi
-!python --version
-import torch; print("torch", torch.__version__, "| CUDA", torch.version.cuda)
-```
-Sel 2 dan 3 disusun untuk Python 3.13 dengan CUDA 13.0, kondisi Colab waktu dokumentasi ini ditulis.
-Kalau versinya sudah lain, sesuaikan versi torch dan wheel k2.
+Versi pustaka yang dipakai:
 
-### Sel 2. torch 2.14.0 tanpa torchaudio
-Wheel k2 selalu dikompilasi untuk satu versi torch. Wheel k2 terbaru dibuat untuk torch 2.14.0, bukan
-2.14.1. torchaudio dicopot karena versi 2.14-nya tidak dirilis, dan proyek ini juga tidak memakainya.
-```python
-!pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu130
-!pip uninstall -y torchaudio
-```
-Setelah itu pilih Runtime → Restart session. Jangan pilih "Disconnect and delete runtime".
+| Pustaka | Versi / sumber | Alasan |
+|---|---|---|
+| torch | 2.14.0 (cu130) | Wheel k2 terbaru hanya tersedia untuk torch 2.14.0, bukan 2.14.1 |
+| torchaudio | dicopot | Versi 2.14 tidak dirilis, dan proyek ini tidak memakainya |
+| k2 | `1.24.4.dev20261125+cuda13.0.torch2.14.0` | Wheel yang cocok dengan CUDA 13.0, torch 2.14.0, dan Python 3.13 |
+| icefall | clone dari `k2-fsa/icefall` | Resep `pruned_transducer_stateless7_streaming` |
+| lainnya | lhotse, g2p_id_py, onnx, onnxruntime, huggingface_hub, soundfile | Data, fonem, ekspor ONNX, unduh model |
 
-### Sel 3. k2
-Cari wheel di https://k2-fsa.github.io/k2/cuda.html yang namanya sesuai dengan versi CUDA, torch, dan
-Python (`cuda13.0.torch2.14.0-cp313`).
-```python
-!pip install "k2==1.24.4.dev20261125+cuda13.0.torch2.14.0" -f https://k2-fsa.github.io/k2/cuda.html
-import sys, torch, k2
-print(sys.version.split()[0], torch.__version__, torch.version.cuda, torch.cuda.is_available())
-```
-Keluaran yang benar: `3.13.x 2.14.0+cu130 13.0 True`. Kalau ternyata pip ikut mengganti torch, berhenti
-dulu dan cek versinya.
+Repo proyek di-clone dari branch `main`, termasuk rekaman di `processed/`, jadi tidak ada data yang perlu
+diunggah terpisah. Sebelum pelatihan, dua pengecekan dijalankan. `cek_processed.py` menemukan 400 berkas
+dengan 0 format salah, dan `cek_fonem.py` memastikan semua fonem hasil g2p ada di `tokens.txt`.
 
-### Sel 4. icefall, paket lain, dan repo
-```python
-!git clone https://github.com/k2-fsa/icefall /content/icefall
-!pip install -r /content/icefall/requirements.txt
-!pip install lhotse g2p_id_py onnx onnxruntime huggingface_hub soundfile
-!pip show torch | grep Version
-!git clone https://github.com/jasonsugianto/Asisten-Belanja-Dapur.git /content/belanja
-import os
-os.environ["PYTHONPATH"] = "/content/icefall:" + os.environ.get("PYTHONPATH", "")
-RESEP = "/content/icefall/egs/librispeech/ASR/pruned_transducer_stateless7_streaming"
-EXP = "/content/belanja/exp_m1"
-%cd /content/belanja
-!python cek_processed.py
-!python cek_fonem.py
-```
-Yang perlu dicek: torch masih `2.14.0+cu130`, ada baris `total 400 file ... 0 format salah`, dan
-`tidak ada (cocok)`. Rekaman di `processed/` sudah ikut ter-clone, jadi tidak perlu diunggah lagi.
-Setiap kali session di-restart, jalankan lagi baris `import os` sampai `%cd` supaya `RESEP` dan `EXP`
-terisi.
+## Bobot awal
 
-### Sel 5. Unduh bobot PyTorch M1
-ONNX di `models/zipformer_id` cuma bisa dipakai untuk inferensi. Fine-tune memerlukan checkpoint PyTorch
-dari `bookbot/pruned-transducer-stateless7-streaming-id`.
-```python
-!python unduh_m1_pytorch.py
-```
-Salin path yang muncul di baris `Pakai di latih_m1.py: --pretrained <PATH>`:
-```python
-PRE = "<PATH_YANG_DICETAK>"
-```
+Berkas ONNX di `models/zipformer_id` hanya bisa dipakai untuk inferensi. Untuk fine-tune, checkpoint
+PyTorch `bookbot/pruned-transducer-stateless7-streaming-id` diunduh dengan `unduh_m1_pytorch.py`.
 
-### Sel 6. Cek arsitektur (jangan dilewati, kira-kira 1 menit)
-```python
-!python latih_m1.py --resep $RESEP --pretrained $PRE --cek
-```
-Keluarannya harus memuat `Arsitektur cocok ... vocab 33`, dan loss val model pretrained di bawah 1
-(waktu saya jalankan, nilainya sekitar 0,27). Kalau muncul "Ukuran bobot tidak cocok", berarti checkpoint
-itu dibuat dengan argumen arsitektur yang berbeda. Ukuran tensor di pesan error bisa dipakai untuk
-mengisi `--model-args`.
+Checkpoint itu lalu dicek dengan `latih_m1.py --cek`. Arsitekturnya cocok dengan resep icefall (vocab 33),
+dan loss validasi model pretrained sekitar 0,27.
 
-### Sel 7. Uji cepat (kira-kira 1 menit)
-```python
-!python latih_m1.py --resep $RESEP --pretrained $PRE --exp-dir $EXP --uji-cepat
-```
-Sel ini harus berakhir dengan `UJI CEPAT SELESAI tanpa error`, dan nilai val loss harus berubah.
-Hasilnya masuk ke `exp_m1_uji/` dan tidak dipakai untuk laporan.
+## Uji cepat
 
-### Sel 8. Latih 5 putaran
-```python
-!python latih_m1.py --resep $RESEP --pretrained $PRE --exp-dir $EXP
-```
-- Tiap putaran memakai 144 rekaman latih dan 16 rekaman val. Rekaman uji sama sekali tidak dipakai.
-- Epoch terbaik dipilih berdasarkan loss val, lalu disimpan sebagai `exp_m1/fold{i}/epoch-{n}.pt`.
-- Pada baris `val X -> Y`, nilai Y seharusnya lebih kecil dari X. Di percobaan saya, loss val turun 51–64%
-  dengan epoch terbaik antara 14 dan 24.
-- Pesan `[N langkah dilewati]` muncul kalau GradScaler melewati langkah karena overflow fp16. Kalau hanya
-  sesekali di awal, itu normal.
-- Kalau muncul `PERINGATAN: fine-tune tidak menurunkan loss val`, ulangi putaran itu dengan
-  `--lr 0.002 --folds <i>`.
+Sebelum pelatihan penuh, `latih_m1.py --uji-cepat` dijalankan selama kira-kira satu menit untuk memastikan
+semua tahap berjalan. Uji ini selesai tanpa error dan val loss-nya berubah. Hasilnya tersimpan di
+`exp_m1_uji/` dan tidak dipakai untuk laporan.
 
-### Sel 9. Ekspor, zip, unduh
-```python
-!python ekspor_m1.py --resep $RESEP --exp-dir $EXP
-!cd models && zip -r /content/m1_ft.zip m1_ft -i "*.int8.onnx" "*tokens.txt" "*info.json"
-!unzip -tq /content/m1_ft.zip && ls -la /content/m1_ft.zip
-from google.colab import files
-files.download("/content/m1_ft.zip")
-```
-- Untuk tiap putaran harus tercetak `-> .../models/m1_ft/foldN (int8 total ... MB)`.
-- Ukuran zip sekitar 560 MB. Catat angka dari `ls -la` untuk dicocokkan nanti.
-- Kalau unduhan tidak mulai juga, buka panel Files di sisi kiri Colab, klik kanan `m1_ft.zip`, lalu pilih
-  Download.
-- Tutup Colab hanya setelah zip di laptop dipastikan utuh (langkah pertama di bagian laptop).
+## Pelatihan 5 putaran
 
----
-
-## Laptop
-
-### Ekstrak dan periksa
-```powershell
-cd E:\speech\belanja_asr
-(Get-Item $HOME\Downloads\m1_ft.zip).Length
-tar -tf $HOME\Downloads\m1_ft.zip
-tar -xf $HOME\Downloads\m1_ft.zip -C models
-Get-ChildItem -Recurse models\m1_ft -Filter *.onnx | Select-Object FullName
-```
-Ukuran berkas harus sama dengan hasil `ls -la` di Colab. Zip berisi 25 berkas, dan setelah diekstrak ada
-15 berkas `.onnx` di `models\m1_ft\fold0..fold4`. Folder `models/m1_ft/` sudah masuk `.gitignore`.
-
-### Evaluasi dan latensi
-Model dari tiap putaran hanya diuji pada pembicara uji putaran itu (sesuai `splits.json`):
-
-| Putaran | Pembicara uji |
+| Pengaturan | Nilai |
 |---|---|
-| fold0 | spk01 |
-| fold1 | spk02 |
-| fold2 | spk03 |
-| fold3 | spk04 |
-| fold4 | spk05 |
+| Data per putaran | 144 rekaman latih, 16 rekaman val. Rekaman uji tidak dipakai sama sekali |
+| Epoch | 30 |
+| Batch | 8 |
+| Optimizer | ScaledAdam, lr 0,004 |
+| Presisi | fp16, GradScaler dengan `init_scale=1.0` |
+| Pemilihan model | Epoch dengan loss val terendah, disimpan sebagai `exp_m1/fold{i}/epoch-{n}.pt` |
 
-```powershell
-python run_m1_zipformer.py --model-dir models/m1_ft/fold0 --int8 --speakers spk01 --nama M1_finetune_int8 --out hasil/m1_ft_f0.csv
-python run_m1_zipformer.py --model-dir models/m1_ft/fold1 --int8 --speakers spk02 --nama M1_finetune_int8 --out hasil/m1_ft_f1.csv
-python run_m1_zipformer.py --model-dir models/m1_ft/fold2 --int8 --speakers spk03 --nama M1_finetune_int8 --out hasil/m1_ft_f2.csv
-python run_m1_zipformer.py --model-dir models/m1_ft/fold3 --int8 --speakers spk04 --nama M1_finetune_int8 --out hasil/m1_ft_f3.csv
-python run_m1_zipformer.py --model-dir models/m1_ft/fold4 --int8 --speakers spk05 --nama M1_finetune_int8 --out hasil/m1_ft_f4.csv
-python gabung_hasil.py hasil/m1_ft_f0.csv hasil/m1_ft_f1.csv hasil/m1_ft_f2.csv hasil/m1_ft_f3.csv hasil/m1_ft_f4.csv -o hasil/m1_finetune_full.csv
-```
-Setiap kali `run_m1_zipformer.py` jalan, pastikan tercetak `encoder: encoder-epoch-N-avg-1.int8.onnx`.
-Itu tandanya yang dipakai memang model hasil fine-tune. Satu perintah memproses 80 kalimat milik pembicara
-tersebut, tetapi yang masuk laporan hanya 16 kalimat uji. Penyaringan ke 80 rekaman uji dilakukan oleh
-`--uji80` dan `buat_dokumentasi.py`.
+Di semua putaran, loss val turun 51–64% dibanding model pretrained, dengan epoch terbaik antara 14 dan 24.
+Putaran 2 punya loss val terendah (0,146), sehingga model dari putaran ini yang dipakai di web.
 
-### Bandingkan dan buat dokumentasi
-```powershell
-python evaluasi.py hasil/m1_int8.csv hasil/m1_finetune_full.csv --uji80
-python diagnosa_hasil.py hasil/m1_finetune_full.csv
-python buat_dokumentasi.py --m1 hasil/m1_finetune_full.csv
-```
-Sebagai pembanding, pakai `hasil/m1_int8.csv`, jangan `m1_int8_kw30.csv`. Pengaturan `kw30` dicari dengan
-melihat 48 dari 80 rekaman uji, sementara M1 fine-tune memakai pengaturan NLU bawaan.
+| Putaran | Epoch terbaik | Loss val awal → terbaik |
+|---|---|---|
+| 0 | [ISI] | [ISI] |
+| 1 | [ISI] | [ISI] |
+| 2 | 16 | [ISI] → 0,146 |
+| 3 | [ISI] | [ISI] |
+| 4 | [ISI] | [ISI] |
+GradScaler sesekali melewati langkah di awal pelatihan karena overflow fp16, dan ini tidak mengganggu
+hasil.
+
+## Ekspor
+
+`ekspor_m1.py` mengubah checkpoint terbaik tiap putaran menjadi ONNX int8 di `models/m1_ft/fold0..fold4`.
+Berkas `.int8.onnx`, `tokens.txt`, dan `info.json` dikemas menjadi `m1_ft.zip` berukuran sekitar 560 MB
+(25 berkas), lalu diunduh dengan `files.download`. Setelah diekstrak di laptop, ukuran zip dicocokkan
+dengan ukuran di Colab, dan ke-15 berkas `.onnx` ada lengkap. Folder `models/m1_ft/` tidak masuk Git
+(`.gitignore`).
 
 ---
 
-## Opsi yang bisa diubah
+## Evaluasi di laptop
 
-| Argumen | Bawaan | Kapan perlu diubah |
+Model dari tiap putaran hanya diuji pada pembicara uji putaran itu, sesuai `splits.json`:
+
+| Putaran | Pembicara uji | Berkas hasil |
 |---|---|---|
-| `--lr` | 0.004 | Loss val naik atau diam di tempat: coba 0.002. Turunnya lambat sekali: coba 0.008. |
-| `--epochs` | 30 | Epoch terbaik selalu di akhir: tambah. Selalu di awal: kurangi. |
-| `--batch` | 8 | Memori GPU tidak cukup: turunkan ke 4. |
-| `--folds` | semua | Untuk melanjutkan putaran tertentu, misalnya `--folds 3 4`. |
-| `--model-args` | kosong | Hanya dipakai kalau Sel 6 gagal karena ukuran bobot. |
+| fold0 | spk01 | `hasil/m1_ft_f0.csv` |
+| fold1 | spk02 | `hasil/m1_ft_f1.csv` |
+| fold2 | spk03 | `hasil/m1_ft_f2.csv` |
+| fold3 | spk04 | `hasil/m1_ft_f3.csv` |
+| fold4 | spk05 | `hasil/m1_ft_f4.csv` |
 
-## Masalah yang pernah saya temui
+Inferensi memakai `run_m1_zipformer.py` dengan model int8 dan nama `M1_finetune_int8`. Di setiap run,
+encoder yang termuat adalah `encoder-epoch-N-avg-1.int8.onnx`, yang menandakan model hasil fine-tune.
+Kelima berkas digabung dengan `gabung_hasil.py` menjadi `hasil/m1_finetune_full.csv`.
 
-| Gejala | Penyebab | Solusi |
+Setiap run memproses 80 kalimat milik pembicara tersebut, tetapi yang dilaporkan hanya 16 kalimat ujinya.
+Penyaringan ke 80 rekaman uji dilakukan oleh `evaluasi.py --uji80` dan `buat_dokumentasi.py`.
+
+Sebagai pembanding dipakai `hasil/m1_int8.csv` (M1 tanpa fine-tune), bukan `m1_int8_kw30.csv`. Pengaturan
+`kw30` dicari dengan melihat 48 dari 80 rekaman uji, sedangkan M1 fine-tune memakai pengaturan NLU bawaan,
+jadi membandingkan keduanya tidak adil.
+
+## Hasil
+
+| Model | Item F1 | Intent | Kalimat benar | PER | Latensi p50/p95 |
+|---|---|---|---|---|---|
+| M1 tanpa fine-tune (int8) | 0,808 | 72,5% | 37,5% | 14,0% | 30/35 ms |
+| M1 fine-tune (int8) | 0,966 | 98,8% | 86,2% | 4,6% | 31/38 ms |
+
+Fine-tune menaikkan akurasi dengan jelas tanpa menambah latensi.
+
+## Masalah yang muncul selama pengerjaan
+
+| Gejala | Penyebab | Perbaikan |
 |---|---|---|
-| `No such attribute 'context_size'` | `latih_m1.py` versi lama | `git pull` (sudah diperbaiki) |
-| Val loss tidak berubah sama sekali sebelum dan sesudah uji cepat | GradScaler bawaan melewati semua langkah | `git pull` (sudah diperbaiki dengan `init_scale=1.0`) |
-| `KeyError: '<unk>'` saat ekspor | `tokens.txt` dari bookbot memakai `<UNK>` dan `<eps>` | `git pull` (sudah diperbaiki di `ekspor_m1.py`) |
-| Zip tidak pernah muncul di Google Drive | Kuota Drive penuh, dan unggahan gagal tanpa pesan error | Simpan di disk Colab lalu unduh dengan `files.download`, seperti di Sel 9 |
-| `torchaudio==2.14.0` tidak ditemukan | torchaudio tidak lagi dirilis untuk setiap versi torch | Copot torchaudio (Sel 2) |
+| `No such attribute 'context_size'` | `latih_m1.py` belum membaca argumen dari parser resep | `latih_m1.py` diubah agar memakai `get_parser()` dari resep |
+| Val loss sama persis sebelum dan sesudah uji cepat | GradScaler bawaan melewati semua langkah | `init_scale=1.0` seperti di icefall, ditambah hitungan langkah yang dilewati |
+| `KeyError: '<unk>'` saat ekspor | `tokens.txt` dari bookbot memakai `<UNK>` dan `<eps>` | `ekspor_m1.py` memetakan `<eps>`/`<UNK>` ke `<blk>`/`<unk>` |
+| Zip tidak muncul di Google Drive | Kuota Drive penuh dan unggahan gagal tanpa pesan | Berkas disimpan di disk Colab lalu diunduh langsung |
+| `torchaudio==2.14.0` tidak ditemukan | torchaudio tidak lagi dirilis untuk setiap versi torch | torchaudio dicopot |

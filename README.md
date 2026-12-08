@@ -22,26 +22,24 @@ Hasil akhirnya (80 rekaman uji, rinciannya ada di [`dokumentasi_hasil.md`](dokum
 
 ---
 
-## Baca yang mana dulu?
+## Daftar dokumen
 
-| Kalau ingin... | Buka |
+| Dokumen | Isi |
 |---|---|
-| Lihat perbandingan model | [`dokumentasi_hasil.md`](dokumentasi_hasil.md) |
-| Baca laporan teknis lengkap | [`laporan_teknis.md`](laporan_teknis.md) |
-| Jalankan web di laptop atau deploy | [`DOKUMENTASI_WEB.md`](DOKUMENTASI_WEB.md) |
-| Latih ulang M1 di Colab | [`DOKUMENTASI_FINETUNE_M1.md`](DOKUMENTASI_FINETUNE_M1.md) |
-| Latih ulang M2 di Colab | [`DOKUMENTASI_LATIH_M2.md`](DOKUMENTASI_LATIH_M2.md) |
-| Hitung ulang evaluasi dari hasil yang sudah ada | Bagian [Evaluasi](#6-evaluasi-dan-dokumentasi) di bawah |
-| Ikuti prosesnya dari nol | Bagian [Alur kerja](#alur-kerja-dari-awal) di bawah |
+| [`dokumentasi_hasil.md`](dokumentasi_hasil.md) | Perbandingan hasil keempat model |
+| [`laporan_teknis.md`](laporan_teknis.md) | Laporan teknis lengkap |
+| [`DOKUMENTASI_WEB.md`](DOKUMENTASI_WEB.md) | Build WebAssembly, Hugging Face, dan deploy Vercel |
+| [`DOKUMENTASI_FINETUNE_M1.md`](DOKUMENTASI_FINETUNE_M1.md) | Proses fine-tune M1 di Colab |
+| [`DOKUMENTASI_LATIH_M2.md`](DOKUMENTASI_LATIH_M2.md) | Proses fine-tune M2 di Colab |
+| Bagian [Alur kerja](#alur-kerja-dari-awal) di bawah | Urutan pengerjaan dari dataset sampai web |
 
 ---
 
 ## Struktur folder
 
-Semua skrip Python ada di folder akar dan dijalankan dari situ (`python nama_skrip.py`). Ini disengaja.
-Skrip-skripnya saling `import` (contohnya `from nlu import parse`) dan memakai path relatif seperti
-`processed/` dan `hasil/`. Langkah-langkah di Colab juga menjalankannya dari akar repo. Jadi
-pengelompokan di bawah hanya pengelompokan menurut fungsi, bukan folder sungguhan.
+Semua skrip Python sengaja diletakkan di folder akar dan dijalankan dari sana. Skrip-skripnya saling
+`import` (contohnya `from nlu import parse`) dan memakai path relatif seperti `processed/` dan `hasil/`,
+termasuk saat dijalankan di Colab. Jadi pengelompokan di bawah hanya menurut fungsi, bukan folder sungguhan.
 
 ```
 Asisten-Belanja-Dapur/
@@ -73,7 +71,7 @@ Asisten-Belanja-Dapur/
 │   └── m1_ft/fold*/              ← (tidak masuk Git) M1 fine-tune dari ekspor_m1.py
 │
 ├── hasil/                        ← keluaran tiap model (CSV per rekaman) untuk evaluasi
-├── hasil_uji/                    ← keluaran mode --uji-cepat, bukan untuk laporan
+├── hasil_uji/                    ← keluaran mode --uji-cepat, tidak dipakai di laporan
 │
 ├── *.py                          ← skrip, pengelompokannya ada di bawah
 └── web/                          ← aplikasi TrolleyTalk (Vite + JavaScript)
@@ -85,12 +83,12 @@ Asisten-Belanja-Dapur/
 
 ### Modul bersama
 
-Modul ini di-`import` oleh skrip lain dan tidak dijalankan sendiri.
+Modul-modul ini di-`import` oleh skrip lain dan tidak dijalankan sendiri.
 
 | Berkas | Isi |
 |---|---|
 | `data.py` | Membaca `script.csv` dan daftar rekaman (`load_dataset`) |
-| `splits.py` | Membagi data jadi 5 putaran. Data uji selalu berisi pembicara baru sekaligus kalimat baru. Cukup dijalankan sekali untuk membuat `splits.json` |
+| `splits.py` | Membagi data jadi 5 putaran. Data uji selalu berisi pembicara baru sekaligus kalimat baru. Dijalankan sekali untuk membuat `splits.json` |
 | `nlu.py` | Mengubah teks jadi (intent, barang). `LEXICON` berisi 50 barang beserta nama lainnya |
 | `nlu_phoneme.py` | NLU untuk keluaran fonem M1 (perlu `g2p_id_py`) |
 | `metrics.py` | Edit distance, F1 barang, statistik latensi |
@@ -184,97 +182,69 @@ raw/ ─perbaiki_format─> validasi ─> konversi ─> processed/ ─splits─>
 M1 fine-tune ─unggah_model_hf + ekspor_nlu_web─> web/ ─> Vercel
 ```
 
-### 0. Lingkungan
+### Lingkungan
 
-Perlu Python 3.10 ke atas dan `ffmpeg`. Belum ada `requirements.txt`, jadi pasang paket sesuai bagian
-yang mau dijalankan:
+Skrip dijalankan dengan Python [ISI: versi, minimal 3.10] dan `ffmpeg`. Repo ini belum punya
+`requirements.txt`. Paket yang dipakai di tiap bagian:
 
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install numpy soundfile                      # dataset, evaluasi
-pip install faster-whisper                       # M0
-pip install sherpa-onnx g2p_id_py huggingface_hub  # M1 (inferensi, NLU fonem, unduh)
-pip install torch transformers                   # M2, M3, potong_kata
-```
+| Bagian | Paket |
+|---|---|
+| Dataset, evaluasi | numpy, soundfile |
+| M0 | faster-whisper |
+| M1 (inferensi, NLU fonem, unduh model) | sherpa-onnx, g2p_id_py, huggingface_hub |
+| M1 (pelatihan di Colab) | torch 2.14.0, k2, icefall, lhotse, onnx, onnxruntime |
+| M2, M3, `potong_kata.py` | torch, transformers |
+| Web | Node.js [ISI: versi], Vite 7 |
 
-Untuk melatih M1 dibutuhkan k2 dan icefall di Colab. Caranya ada di
-[`DOKUMENTASI_FINETUNE_M1.md`](DOKUMENTASI_FINETUNE_M1.md).
+Rincian lingkungan pelatihan M1 ada di [`DOKUMENTASI_FINETUNE_M1.md`](DOKUMENTASI_FINETUNE_M1.md).
 
 ### 1. Dataset
 
-Rekaman, `script.csv`, dan `splits.json` sudah tersedia di repo. Langkah ini baru perlu diulang kalau
-rekamannya berubah.
-
-```bash
-python prepare_script.py
-python perbaiki_format.py
-python validasi.py
-python konversi.py
-python cek_processed.py
-python splits.py
-```
+Naskah di `naskah_asli.csv` dirapikan oleh `prepare_script.py` menjadi `script.csv`. Sebagian rekaman di
+`raw/` ternyata berformat palsu (ekstensi `.wav` tetapi isinya format lain), dan berkas itu dibetulkan
+oleh `perbaiki_format.py` dengan salinan aslinya disimpan di `raw_backup_format/`. `validasi.py` lalu
+mencocokkan rekaman dengan naskah dan menulis `metadata.csv`. `konversi.py` mengubah semua rekaman ke
+16 kHz mono di `processed/`, dan `cek_processed.py` memastikan ke-400 berkas sudah benar formatnya.
+Terakhir, `splits.py` membuat `splits.json` berisi pembagian 5 putaran.
 
 ### 2. M0 Whisper
 
-```bash
-python run_m0_whisper.py --limit 5 --speakers spk01          # coba sebentar
-python run_m0_whisper.py --prompt --out hasil/m0_tiny_prompt.csv
-python reparse.py hasil/m0_tiny_prompt.csv                   # -> hasil/m0_tiny_prompt_nlu2.csv
-```
+Whisper tiny dijalankan dengan `run_m0_whisper.py`, sekali tanpa prompt dan sekali dengan daftar barang
+sebagai prompt (`hasil/m0_tiny_prompt.csv`). NLU untuk hasil dengan prompt kemudian dihitung ulang dengan
+`reparse.py`, menghasilkan `hasil/m0_tiny_prompt_nlu2.csv` yang dipakai di laporan.
 
 ### 3. M1 Zipformer
 
-Versi tanpa fine-tune, sebagai pembanding:
+Model ONNX asli dari bookbot diunduh dengan `unduh_model.py` dan dijalankan tanpa fine-tune sebagai
+pembanding (`hasil/m1_int8.csv`). Fine-tune dikerjakan di Colab dan evaluasinya di laptop. Hasil akhirnya
+`hasil/m1_finetune_full.csv`. Prosesnya dicatat di [`DOKUMENTASI_FINETUNE_M1.md`](DOKUMENTASI_FINETUNE_M1.md).
 
-```bash
-python unduh_model.py
-python run_m1_zipformer.py --int8 --out hasil/m1_int8.csv
-```
+### 4. M2 wav2vec2
 
-Fine-tune dilakukan di Colab, evaluasinya di laptop. Langkahnya ada di
-[`DOKUMENTASI_FINETUNE_M1.md`](DOKUMENTASI_FINETUNE_M1.md). Hasil akhirnya `hasil/m1_finetune_full.csv`.
-
-### 4. M2 wav2vec2 (Colab GPU)
-
-```bash
-python latih_m2.py --uji-cepat     # jalankan ini dulu, keluarannya ke hasil_uji/
-python latih_m2.py                 # 5 putaran
-```
-
-Kalau putarannya dijalankan terpisah (`--folds 0 1 2`, lalu `--folds 3 4`), gabungkan hasilnya dengan
-`gabung_hasil.py` menjadi `hasil/m2_finetune_full.csv` dan `hasil/m2_zeroshot_full.csv`.
-Langkah lengkapnya di [`DOKUMENTASI_LATIH_M2.md`](DOKUMENTASI_LATIH_M2.md).
+M2 dilatih di Colab dengan GPU. Uji cepat dijalankan lebih dulu, lalu lima putaran dibagi dua bagian
+(putaran 0–2 dan 3–4). Hasil kedua bagian digabung dengan `gabung_hasil.py` menjadi
+`hasil/m2_finetune_full.csv` dan `hasil/m2_zeroshot_full.csv`. Prosesnya dicatat di
+[`DOKUMENTASI_LATIH_M2.md`](DOKUMENTASI_LATIH_M2.md).
 
 ### 5. M3 BC-ResNet
 
-```bash
-python potong_kata.py
-python perbaiki_segmen.py
-python periksa_segmen.py           # dengarkan isi cek_klip/
-python latih_m3.py --uji-cepat
-python latih_m3.py
-```
+Batas waktu tiap kata dicari dengan forced alignment (`potong_kata.py`), lalu dilebarkan oleh
+`perbaiki_segmen.py`. Potongan kata di `cek_klip/` didengar manual untuk mengecek hasilnya
+(`periksa_segmen.py`). Setelah uji cepat, M3 dilatih dari nol dengan `latih_m3.py` dan hasilnya ditulis ke
+`hasil/m3_bcresnet.csv`.
 
 ### 6. Evaluasi dan dokumentasi
 
-```bash
-python evaluasi.py --uji80                                  # semua hasil/*.csv
-python diagnosa_hasil.py hasil/m1_finetune_full.csv
-python gabung_model.py hasil/m1_int8_kw30.csv hasil/m2_finetune_full.csv --uji80
-python buat_dokumentasi.py                                  # -> dokumentasi_hasil.md
-```
+Semua berkas di `hasil/` diringkas dengan `evaluasi.py --uji80`. Kesalahan tiap model dibedah dengan
+`diagnosa_hasil.py`, dan kombinasi M1 dengan M2 dianalisis dengan `gabung_model.py`. Ringkasan akhirnya
+dibuat oleh `buat_dokumentasi.py` menjadi `dokumentasi_hasil.md` dan `perbandingan_80.csv`.
 
 ### 7. Web
 
-```bash
-python ekspor_nlu_web.py
-cd web
-npm install
-npm run cek-nlu      # hasilnya harus: 400 rekaman, 400 sama, 0 beda
-npm run dev
-```
-
-Build WebAssembly, unggah model, dan deploy ke Vercel dijelaskan di [`DOKUMENTASI_WEB.md`](DOKUMENTASI_WEB.md).
+Pola NLU fonem diekspor ke `web/public/nlu_patterns.json` dengan `ekspor_nlu_web.py`. Pengecekan
+`npm run cek-nlu` menghasilkan 400 rekaman, 400 sama, dan 0 beda antara NLU JavaScript dan Python. Build
+WebAssembly, penyimpanan model di Hugging Face, dan deploy ke Vercel dicatat di
+[`DOKUMENTASI_WEB.md`](DOKUMENTASI_WEB.md).
 
 ---
 
@@ -284,11 +254,11 @@ Build WebAssembly, unggah model, dan deploy ke Vercel dijelaskan di [`DOKUMENTAS
 |---|---|
 | `m0_tiny`, `m0_tiny_prompt` | Whisper tiny, tanpa atau dengan daftar barang sebagai prompt |
 | `m1`, `m1_int8` | M1 tanpa fine-tune, fp32 atau int8 |
-| `m1_ft_f0` … `m1_ft_f4` | M1 fine-tune per putaran, lalu digabung jadi `m1_finetune_full` |
+| `m1_ft_f0` … `m1_ft_f4` | M1 fine-tune per putaran, digabung menjadi `m1_finetune_full` |
 | `m2_zeroshot*`, `m2_finetune*` | M2 sebelum dan sesudah fine-tune. `_f0_1_2`, `_f3_4`, `_f4` berisi sebagian putaran, `_full` gabungannya |
 | `m3_bcresnet*` | M3. `_f0`, `_f1_2`, `_f3_4` berisi sebagian putaran |
 | akhiran `_nlu2` | NLU-nya dihitung ulang dengan `reparse.py` |
-| akhiran `_kw30` | Dibuat dengan `reparse.py --kw-rate 0.30 --tag kw30`. Pengaturannya dicari memakai sebagian rekaman uji, jadi jangan dijadikan pembanding utama |
+| akhiran `_kw30` | Dibuat dengan `reparse.py --kw-rate 0.30 --tag kw30`. Pengaturannya dicari dengan melihat sebagian rekaman uji, sehingga tidak dipakai sebagai pembanding utama |
 
-Secara bawaan `buat_dokumentasi.py` memakai `m0_tiny_prompt_nlu2`, `m1_int8`, `m1_finetune_full`,
-`m2_finetune_full`, dan `m3_bcresnet`.
+`buat_dokumentasi.py` memakai `m0_tiny_prompt_nlu2`, `m1_int8`, `m1_finetune_full`, `m2_finetune_full`,
+dan `m3_bcresnet`.

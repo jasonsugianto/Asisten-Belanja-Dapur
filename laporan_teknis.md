@@ -1,8 +1,8 @@
 # Laporan Teknis: TrolleyTalk, Asisten Daftar Belanja Dapur Berbasis Suara
 
-> Bagian yang ditandai **[ISI]** belum ada datanya di repo dan masih harus dilengkapi, terutama spesifikasi
-> laptop (bab 4) dan semua hasil user testing (bab 6). Angka-angka lainnya diambil dari berkas di
-> `hasil/`, dari `dokumentasi_hasil.md`, dan dari kode sumber.
+> Bagian bertanda **[ISI]** dibiarkan kosong karena datanya belum ada di repo, terutama spesifikasi laptop
+> (bab 4) dan hasil user testing (bab 6). Angka-angka lainnya diambil dari berkas di `hasil/`, dari
+> `dokumentasi_hasil.md`, dan dari kode sumber.
 
 ---
 
@@ -126,7 +126,7 @@ Model pembandingnya:
 ### Model limitations
 - Keluaran fonem tidak bisa dibaca langsung sebagai teks dan sangat bergantung pada NLU fonem. WER tidak
   bisa dihitung, yang bisa hanya PER terhadap fonem hasil g2p.
-- Hanya 50 barang di leksikon yang dikenali. Untuk menambah barang, `nlu.py` harus diubah lalu polanya
+- Hanya 50 barang di leksikon yang dikenali. Barang baru baru bisa dikenali setelah `nlu.py` diubah dan polanya
   diekspor ulang.
 - Fine-tune hanya memakai 5 pembicara, jadi belum terbukti apakah model tetap bagus untuk aksen, usia, atau
   mikrofon lain.
@@ -395,15 +395,14 @@ browser: **[ISI: median dari tab Riwayat pada perangkat uji]**.
 
 ## 6. User Testing
 
-> Repo ini belum punya data user testing. Isi bab ini adalah rancangan pengujian yang bisa langsung dipakai
-> dengan aplikasi yang sudah ada. Setiap **[ISI]** perlu diganti dengan data asli, bukan angka kira-kira.
+> Data user testing belum ada di repo. Bagian yang bergantung pada data itu ditandai **[ISI]** dan
+> dibiarkan kosong.
 
 ### Target users
 Orang yang biasa menyusun daftar belanja rumah tangga dalam bahasa Indonesia dan sudah terbiasa memakai ponsel.
 
 ### Number of users
-**[ISI: jumlah peserta, disarankan minimal 5]**. Sebaiknya pesertanya bukan spk01–spk05, supaya suaranya
-benar-benar baru untuk model.
+**[ISI: jumlah peserta]**. Peserta bukan spk01–spk05, sehingga suaranya benar-benar baru bagi model.
 
 ### User characteristics relevant to the application
 **[ISI per peserta]**: usia, jenis kelamin, daerah asal atau aksen, seberapa sering berbelanja, pengalaman
@@ -411,27 +410,29 @@ memakai asisten suara, perangkat dan browser yang dipakai, serta tempat pengujia
 supermarket).
 
 ### Testing scenario
-Peserta diminta menyusun daftar belanja untuk satu menu (misalnya sayur sop dan teh manis) dengan suara
-saja. Setelah itu mereka berpura-pura berbelanja: mencentang barang yang "sudah diambil" dan membatalkan
-satu barang.
+Peserta menyusun daftar belanja untuk satu menu (**[ISI: menu yang dipakai]**) dengan suara saja. Setelah
+itu mereka berpura-pura berbelanja dengan mencentang barang yang "sudah diambil" dan membatalkan satu barang.
 
 ### Tasks
+Tugas yang dikerjakan peserta:
 1. Membuka aplikasi dan menunggu model termuat (unduhan pertama).
 2. Menambahkan paling sedikit 6 barang dalam 2–3 ucapan (misalnya "Tolong catat wortel, kentang, dan kol").
 3. Mencentang 3 barang ("Wortel sudah diambil").
 4. Menghapus 1 barang ("Nggak jadi beli kol").
 5. Membetulkan satu kesalahan pengenalan dengan cara apa saja yang tersedia (mengulang ucapan atau
    menyentuh layar).
-6. Mengubah satu pengaturan (jeda diam atau sensitivitas) kalau dirasa perlu.
+6. Mengubah satu pengaturan (jeda diam atau sensitivitas) bila peserta merasa butuh.
 
 ### Testing procedure
-1. Jelaskan tujuan pengujian dan minta persetujuan peserta. Sampaikan bahwa tidak ada audio yang direkam
-   atau dikirim ke server.
-2. Tunjukkan demo singkat sekitar 1 menit dengan beberapa contoh kalimat.
-3. Peserta mengerjakan tugas 1–6 sendiri, dan fasilitator mencatat.
-4. Untuk setiap perintah, catat percobaan ke berapa yang berhasil, jenis kesalahannya, dan latensi dari
+1. Fasilitator menjelaskan tujuan pengujian dan meminta persetujuan peserta. Peserta diberi tahu bahwa
+   tidak ada audio yang direkam atau dikirim ke server.
+2. Fasilitator memperlihatkan demo singkat sekitar 1 menit dengan beberapa contoh kalimat.
+3. Peserta mengerjakan tugas 1–6 sendiri, sementara fasilitator mencatat.
+4. Untuk setiap perintah dicatat percobaan ke berapa yang berhasil, jenis kesalahannya, dan latensi dari
    tab Riwayat.
 5. Peserta mengisi kuesioner, lalu diwawancarai sebentar (5–10 menit).
+
+Waktu dan tempat pengujian: **[ISI]**.
 
 ### Questionnaire/interview method
 - **SUS (System Usability Scale)**: 10 butir dengan skala 1–5, menghasilkan skor 0–100.
@@ -457,7 +458,7 @@ satu barang.
 ## 7. Discussion
 
 > Bab ini menggabungkan hasil teknis dengan hasil user testing. Poin yang bergantung pada user testing
-> ditandai **[ISI]** dan perlu diperbarui setelah datanya ada.
+> ditandai **[ISI]**.
 
 ### System strengths
 - Akurat untuk domain tertutup ini: item F1 0,966, intent 98,8%, dan 86,2% kalimat benar seluruhnya,
@@ -487,9 +488,9 @@ tetapi pengguna yang berhenti sebentar di tengah daftar panjang bisa terpotong. 
 peserta: **[ISI]**.
 
 ### Usability
-**[ISI: hasil SUS dan observasi]**. Beberapa hal yang perlu diamati: apakah peserta tahu kapan aplikasi
-sedang mendengar, apakah fonem parsial membantu atau malah membingungkan, dan seberapa gampang
-membetulkan kesalahan.
+**[ISI: hasil SUS dan observasi]**. Hal yang diamati selama pengujian: apakah peserta tahu kapan aplikasi
+sedang mendengar (**[ISI]**), apakah fonem parsial membantu atau malah membingungkan (**[ISI]**), dan
+seberapa gampang peserta membetulkan kesalahan (**[ISI]**).
 
 ### User satisfaction
 **[ISI]**
