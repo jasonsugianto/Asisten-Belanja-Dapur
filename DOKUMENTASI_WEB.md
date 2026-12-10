@@ -22,7 +22,7 @@ browser pengguna: HTML/JS/WASM dari Vercel + model .data (±127 MB, sekali) dari
 Keempat berkas ini berasal dari satu build yang sama. Loader `.js` menyimpan daftar isi `.data`, jadi
 kalau modelnya diganti, keempat berkas juga ikut dibuat ulang.
 
-Model yang dipakai adalah M1 fine-tune putaran 2 (fold2), karena loss val-nya paling rendah (0,146).
+Model yang dipakai adalah M1 fine-tune putaran 2 (fold2), karena loss val-nya paling rendah (0,145).
 
 ---
 

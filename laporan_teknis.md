@@ -169,7 +169,7 @@ atau setelah 10 detik.
 - **Fitur**: fbank 80 dimensi dihitung di dalam sherpa-onnx.
 
 ### Local ASR model
-Yang dipakai adalah M1 hasil fine-tune putaran (fold) 2, karena loss validasinya paling rendah (0,146).
+Yang dipakai adalah M1 hasil fine-tune putaran (fold) 2, karena loss validasinya paling rendah (0,145).
 Encoder, decoder, dan joiner versi int8 beserta `tokens.txt` dibungkus di dalam
 `sherpa-onnx-wasm-main-asr.data`.
 

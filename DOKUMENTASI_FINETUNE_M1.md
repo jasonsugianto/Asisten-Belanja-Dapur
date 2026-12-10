@@ -68,13 +68,13 @@ semua tahap berjalan. Uji ini selesai tanpa error dan val loss-nya berubah. Hasi
 | Pemilihan model | Epoch dengan loss val terendah, disimpan sebagai `exp_m1/fold{i}/epoch-{n}.pt` |
 
 Di semua putaran, loss val turun 51–64% dibanding model pretrained, dengan epoch terbaik antara 14 dan 24.
-Putaran 2 punya loss val terendah (0,146), sehingga model dari putaran ini yang dipakai di web.
+Putaran 2 punya loss val terendah (0,145), sehingga model dari putaran ini yang dipakai di web.
 
 | Putaran | Epoch terbaik | Loss val awal → terbaik |
 |---|---|---|
 | 0 | 18 | 0,449 → 0,171 |
 | 1 | 24 | 0,385 → 0,166 |
-| 2 | 16 | 0,409 → 0,144 |
+| 2 | 16 | 0,410 → 0,145 |
 | 3 | 14 | 0,539 → 0,264 |
 | 4 | 17 | 0,448 → 0,197 |
 
