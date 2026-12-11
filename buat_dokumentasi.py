@@ -5,7 +5,8 @@ M1 ditampilkan dua kali: tanpa fine-tune (--m1z, pembanding) dan setelah fine-tu
 Model yang berkasnya tidak ada dilewati. Semua model dibandingkan pada 80 rekaman uji yang sama."""
 import argparse, collections, csv, datetime, random
 from hasil_io import read_rows
-from metrics import score, latency_stats
+from metrics import score, latency_stats, error_rate
+from nlu import normalize
 from splits import load_folds
 
 ap = argparse.ArgumentParser()
@@ -58,6 +59,27 @@ if "M1z" in ada and "M1" in ada:
     L.append("Tentang M1: kedua baris M1 berasal dari model Zipformer fonem yang sama dengan NLU fonem bawaan. Versi fine-tune "
              "dilatih mengikuti pembagian `splits.json` (5 putaran, sama seperti M2 dan M3), jadi pembicara dan kalimat uji "
              "tidak ikut terlihat waktu pelatihan.\n")
+
+# Tingkat kesalahan transkripsi, dihitung sama seperti evaluasi.py
+L.append("### Tingkat kesalahan transkripsi\n")
+L.append("| Model | WER | CER | PER |\n|---|---|---|---|")
+tanpa_batas = lambda s: [p for p in s.split() if p != "|"]          # "|" = pembatas kata, bukan fonem
+for m in ada:
+    rows = [data[m][k] for k in kunci]
+    if RAW[m] == "hyp_ph":
+        per = error_rate([tanpa_batas(r["ref_ph"]) for r in rows], [tanpa_batas(r["hyp_ph"]) for r in rows])
+        L.append(f"| {NAMA[m]} | – | – | {per:.1%} |")
+    elif m == "M3":
+        L.append(f"| {NAMA[m]} | – | – | – |")
+    else:
+        wer = error_rate([normalize(r["ref"]).split() for r in rows], [normalize(r["hyp"]).split() for r in rows])
+        cer = error_rate([list(normalize(r["ref"]).replace(" ", "")) for r in rows],
+                         [list(normalize(r["hyp"]).replace(" ", "")) for r in rows])
+        L.append(f"| {NAMA[m]} | {wer:.1%} | {cer:.1%} | – |")
+L.append("\nWER, CER, dan PER memakai `error_rate()` di `metrics.py`: jumlah edit distance dibagi jumlah token di naskah, "
+         "dengan token berupa kata, karakter (tanpa spasi), atau fonem. Teks dinormalisasi dulu dengan `normalize()` dari "
+         "`nlu.py`. PER dihitung terhadap fonem hasil g2p, jadi hanya perkiraan. M3 tidak menghasilkan transkripsi, "
+         "sehingga tidak punya angka ini.\n")
 
 L.append("## 2. Akurasi per jenis perintah (kalimat benar)\n")
 L.append("| Model | tambah | centang | hapus |\n|---|---|---|---|")

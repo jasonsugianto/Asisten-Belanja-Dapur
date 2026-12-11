@@ -16,6 +16,18 @@ Tentang latensi: angkanya diambil langsung dari berkas hasil. M2 diukur di CPU C
 
 Tentang M1: kedua baris M1 berasal dari model Zipformer fonem yang sama dengan NLU fonem bawaan. Versi fine-tune dilatih mengikuti pembagian `splits.json` (5 putaran, sama seperti M2 dan M3), jadi pembicara dan kalimat uji tidak ikut terlihat waktu pelatihan.
 
+### Tingkat kesalahan transkripsi
+
+| Model | WER | CER | PER |
+|---|---|---|---|
+| M0 Whisper tiny (+prompt) | 36.0% | 22.0% | – |
+| M1 Zipformer streaming tanpa fine-tune (int8) | – | – | 14.0% |
+| M1 Zipformer streaming fine-tune (int8) | – | – | 4.4% |
+| M2 wav2vec2 XLS-R Indonesia (fine-tune) | 12.1% | 2.5% | – |
+| M3 BC-ResNet (kosakata tertutup) | – | – | – |
+
+WER, CER, dan PER memakai `error_rate()` di `metrics.py`: jumlah edit distance dibagi jumlah token di naskah, dengan token berupa kata, karakter (tanpa spasi), atau fonem. Teks dinormalisasi dulu dengan `normalize()` dari `nlu.py`. PER dihitung terhadap fonem hasil g2p, jadi hanya perkiraan. M3 tidak menghasilkan transkripsi, sehingga tidak punya angka ini.
+
 ## 2. Akurasi per jenis perintah (kalimat benar)
 
 | Model | tambah | centang | hapus |
