@@ -24,7 +24,7 @@ evaluasi dan dokumentasi.
 
 ## Lingkungan
 
-Pelatihan berjalan di Colab dengan notebook [`colab/latih_m2.ipynb`](colab/latih_m2.ipynb) dan GPU T4 (versi torch: 2.14.1, versi transformers: [ISI]). Repo di-clone dari branch `main`, termasuk `processed/` dan
+Pelatihan berjalan di Colab dengan notebook [`colab/latih_m2.ipynb`](colab/latih_m2.ipynb) dan GPU T4 (Python 3.13, torch 2.14.1, transformers 5.24.1). Repo di-clone dari branch `main`, termasuk `processed/` dan
 `splits.json`, sehingga tidak ada data yang diunggah terpisah. Paket tambahan yang dipasang hanya
 `transformers` dan `soundfile`, karena PyTorch sudah tersedia di Colab. `cek_processed.py` memastikan
 setiap pembicara punya 80 berkas 16 kHz mono.
@@ -68,13 +68,14 @@ Seed acaknya tetap, tetapi hasil di GPU masih bisa sedikit berbeda dari satu run
 
 | Putaran | Epoch terbaik | CER val terbaik |
 |---|---|---|
-| 0 | 13 | 0,031 |
-| 1 | 10 | 0,011 |
-| 2 | 8 | 0,024 |
-| 3 | 11 | 0,032 |
-| 4 | 11 | 0,027 |
+| 0 | 13 | 0,029 |
+| 1 | 11 | 0,011 |
+| 2 | 11 | 0,020 |
+| 3 | 12 | 0,032 |
+| 4 | 8 | 0,027 |
 
-Lama pelatihan seluruh putaran: [ISI].
+Lama pelatihan: 15 menit 40 detik untuk putaran 0–2 dan 10 menit 35 detik untuk putaran 3–4, jadi sekitar
+26 menit untuk kelima putaran. Uji cepat butuh sekitar 1 menit.
 
 ## Evaluasi di laptop
 
@@ -86,8 +87,8 @@ dan hasilnya dimasukkan ke `dokumentasi_hasil.md` lewat `buat_dokumentasi.py`. A
 
 | Model | Item F1 | Intent | Kalimat benar | WER | CER | Latensi p50/p95 |
 |---|---|---|---|---|---|---|
-| M2 zero-shot | 0,915 | 93,8% | 73,8% | 25,8% | 5,8% | – |
-| M2 fine-tune | 0,986 | 98,8% | 93,8% | 11,7% | 2,5% | 1761/3113 ms |
+| M2 zero-shot | 0,915 | 93,8% | 73,8% | 25,8% | 5,8% | 1714/2746 ms |
+| M2 fine-tune | 0,986 | 98,8% | 93,8% | 12,1% | 2,5% | 1745/3078 ms |
 
 Latensi diukur di CPU Colab dengan batch 1, sehingga tidak bisa dibandingkan langsung dengan M0, M1, dan
 M3 yang diukur di laptop. Walaupun M2 paling akurat, latensi 1,7–3,1 detik dan ukuran modelnya membuat M2

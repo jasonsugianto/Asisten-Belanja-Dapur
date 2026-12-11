@@ -79,7 +79,7 @@ mikrofon → 16 kHz mono → fitur akustik → model akustik → dekoder → tek
 Model yang dipilih adalah **M1: Zipformer streaming transducer berbasis fonem**. Basisnya checkpoint bookbot
 `pruned-transducer-stateless7-streaming-id` yang di-fine-tune dengan data proyek lalu diekspor ke ONNX
 int8. Akurasinya hampir menyamai model terbaik (item F1 0,966, sementara M2 0,986), padahal latensinya
-kira-kira 57 kali lebih kecil (31 ms dibanding 1761 ms pada p50). M1 juga mendukung *streaming* dan
+kira-kira 31 kali lebih kecil (56 ms dibanding 1745 ms pada p50). M1 juga mendukung *streaming* dan
 ukurannya masih muat untuk browser (berkas model WASM sekitar 127 MB).
 
 ### Model architecture
@@ -169,7 +169,7 @@ atau setelah 10 detik.
 - **Fitur**: fbank 80 dimensi dihitung di dalam sherpa-onnx.
 
 ### Local ASR model
-Yang dipakai adalah M1 hasil fine-tune putaran (fold) 2, karena loss validasinya paling rendah (0,145).
+Yang dipakai adalah M1 hasil fine-tune putaran (fold) 2, karena loss validasinya paling rendah (0,144).
 Encoder, decoder, dan joiner versi int8 beserta `tokens.txt` dibungkus di dalam
 `sherpa-onnx-wasm-main-asr.data`.
 
@@ -201,7 +201,7 @@ Aplikasi web TrolleyTalk (`web/src/main.js`) punya empat halaman:
 
 ### Development environment
 - M1 dan M2 dilatih di Google Colab dengan GPU. Untuk M1 dipakai T4, dan lima putaran fine-tune selesai
-  dalam kira-kira 1–1,5 jam.
+  dalam 21,5 menit (sekitar 4 menit per putaran). M2 butuh sekitar 26 menit untuk lima putaran.
 - Evaluasi dan pengukuran latensi M0, M1, dan M3 dilakukan di laptop. M2 diukur di CPU Colab.
 - Aplikasi web dikembangkan dengan Node.js dan Vite (dev server lokal), lalu di-deploy ke Vercel.
 
@@ -250,7 +250,7 @@ angka akurasi dari evaluasi juga berlaku untuk aplikasinya.
 1. **Fonem, bukan teks (M1).** Sudah ada model ASR bahasa Indonesia berbasis fonem yang ringan dan bisa
    streaming. Selain itu, NLU fonem lebih tahan terhadap salah eja yang sering muncul di keluaran teks
    (misalnya M0 menulis "teregu" untuk "terigu").
-2. **Fine-tune, bukan zero-shot.** Fine-tune menaikkan item F1 M1 dari 0,808 ke 0,966, dan latensinya
+2. **Fine-tune, bukan zero-shot.** Fine-tune menaikkan item F1 M1 dari 0,872 ke 0,966, dan latensinya
    tidak berubah.
 3. **Pembagian data uji yang ketat.** Semua pembicara membaca naskah yang sama, jadi memisahkan pembicara
    saja tidak cukup. Data uji di `splits.json` berisi pembicara baru **dan** kalimat baru.
@@ -319,21 +319,21 @@ pada 80 rekaman yang sama.
 |---|---|---|---|---|---|
 | M0 Whisper tiny (tanpa prompt) | 0,707 | 0,990 | 0,550 | 70,0% | 18,8% |
 | M0 Whisper tiny (+prompt) | 0,855 | 0,934 | 0,789 | 73,8% | 45,0% |
-| M1 tanpa fine-tune (int8) | 0,808 | 0,955 | 0,700 | 72,5% | 37,5% |
+| M1 tanpa fine-tune (int8) | 0,872 | 0,966 | 0,794 | 85,0% | 47,5% |
 | **M1 fine-tune (int8), dipakai di web** | **0,966** | **0,994** | **0,939** | **98,8%** | **86,2%** |
 | M2 zero-shot | 0,915 | 0,969 | 0,867 | 93,8% | 73,8% |
 | M2 fine-tune | 0,986 | 0,994 | 0,978 | 98,8% | 93,8% |
-| M3 BC-ResNet | 0,241 | 0,194 | 0,317 | 47,5% | 0,0% |
+| M3 BC-ResNet | 0,259 | 0,210 | 0,339 | 45,0% | 2,5% |
 
 Jumlah kalimat benar untuk tiap jenis perintah:
 
 | Model | tambah (40) | centang (30) | hapus (10) |
 |---|---|---|---|
 | M0 (+prompt) | 22 | 13 | 1 |
-| M1 tanpa fine-tune | 15 | 15 | 0 |
-| M1 fine-tune | 34 | 26 | 9 |
+| M1 tanpa fine-tune | 18 | 16 | 4 |
+| M1 fine-tune | 35 | 26 | 8 |
 | M2 fine-tune | 37 | 29 | 9 |
-| M3 | 0 | 0 | 0 |
+| M3 | 1 | 1 | 0 |
 
 ### WER/CER
 | Model | WER | CER | PER |
@@ -341,26 +341,26 @@ Jumlah kalimat benar untuk tiap jenis perintah:
 | M0 Whisper tiny (tanpa prompt) | 57,2% | 18,8% | – |
 | M0 Whisper tiny (+prompt) | 36,0% | 22,0% | – |
 | M1 tanpa fine-tune | – | – | 14,0% |
-| M1 fine-tune | – | – | 4,6% |
+| M1 fine-tune | – | – | 4,4% |
 | M2 zero-shot | 25,8% | 5,8% | – |
-| M2 fine-tune | 11,7% | 2,5% | – |
+| M2 fine-tune | 12,1% | 2,5% | – |
 | M3 | – | – | – (bukan transkripsi) |
 
 Dengan prompt, WER M0 turun dari 57,2% ke 36,0%, tetapi CER-nya justru naik dari 18,8% ke 22,0%. Ini karena
 Whisper sempat berhalusinasi mengulang huruf: di satu rekaman keluarannya "jujjjj…" sampai ratusan karakter,
-sehingga CER melonjak meskipun kata-kata lain lebih tepat. Fine-tune menurunkan PER M1 dari 14,0% ke 4,6%
-dan WER M2 dari 25,8% ke 11,7%.
+sehingga CER melonjak meskipun kata-kata lain lebih tepat. Fine-tune menurunkan PER M1 dari 14,0% ke 4,4%
+dan WER M2 dari 25,8% ke 12,1%.
 
 ### Latency/responsiveness
 | Model | p50 (ms) | p95 (ms) | maks (ms) | Mesin |
 |---|---|---|---|---|
-| M0 Whisper tiny (+prompt) | 356 | 388 | 925 | laptop |
-| M1 tanpa fine-tune (int8) | 30 | 35 | 37 | laptop, 2 thread |
-| M1 fine-tune (int8) | 31 | 38 | 41 | laptop, 2 thread |
-| M2 fine-tune | 1761 | 3113 | 3596 | CPU Colab |
-| M3 BC-ResNet | 9 | 12 | 19 | laptop |
+| M0 Whisper tiny (+prompt) | 351 | 376 | 806 | laptop |
+| M1 tanpa fine-tune (int8) | 56 | 149 | 161 | laptop, 2 thread |
+| M1 fine-tune (int8) | 56 | 73 | 87 | laptop, 2 thread |
+| M2 fine-tune | 1745 | 3078 | 3856 | CPU Colab |
+| M3 BC-ResNet | 10 | 12 | 13 | laptop |
 
-M1 butuh sekitar 31 ms untuk merespons setelah pengguna berhenti bicara. Angka ini jauh di bawah kisaran
+M1 butuh sekitar 56 ms untuk merespons setelah pengguna berhenti bicara. Angka ini jauh di bawah kisaran
 100–200 ms yang umumnya sudah terasa instan. Di aplikasi, pengguna masih harus menunggu jeda diam 700 ms
 sebelum ucapan ditutup, dan WASM yang jalan di satu thread lebih lambat dari onnxruntime native. Latensi di
 browser: **[ISI: median dari tab Riwayat pada perangkat uji]**.
@@ -368,25 +368,25 @@ browser: **[ISI: median dari tab Riwayat pada perangkat uji]**.
 ### Error analysis
 - **Barang yang paling sering terlewat** (dari 80 rekaman uji):
   - M0: telur (5), tisu (3), wortel (3).
-  - M1 tanpa fine-tune: wortel (4), minyak goreng (3), jus jeruk (3), teh celup (3).
+  - M1 tanpa fine-tune: wortel (4), apel (3), bawang merah (2), sawi (2).
   - M1 fine-tune: tahu, jahe, cabai, apel, air mineral, mie instan (masing-masing 1).
   - M2 fine-tune: tepung beras, mie instan, teh celup, brokoli (masing-masing 1).
 - **Kata menempel atau terpecah** (M0): misalnya "belitelur", "perluti su", dan "sabuncukipirin". NLU teks
   tidak bisa mencocokkannya, sehingga recall M0 rendah.
-- **Intent salah** (M0 dan M1 tanpa fine-tune): "udah dapat" terdengar seperti "udandapat" atau "mudah
-  dapat", jadi perintah centang terbaca sebagai tambah atau malah tidak dikenali. Setelah fine-tune, kasus
-  ini hampir hilang (intent M1 naik dari 72,5% ke 98,8%).
+- **Intent salah** (M0 dan M1 tanpa fine-tune): di M0, "udah dapat" terbaca "udandapat", jadi perintah
+  centang terbaca sebagai tambah. M1 tanpa fine-tune mendengarnya sebagai "mudah dapat", dan pada kalimat yang
+  sama nama barangnya juga meleset ("kangkung" menjadi `k a m p u ŋ`). Setelah fine-tune, kesalahan intent
+  hampir hilang (intent M1 naik dari 85,0% ke 98,8%).
 - **Batas kata hilang di keluaran fonem** (M1 fine-tune): "bawang bombay, jahe" terbaca
   `b a w a ŋ | p o b a j a h e`. Kata jahe menyatu dengan kata sebelumnya sehingga tidak terdeteksi.
 - **Kata sambung yang mirip barang**: "perlu tisu air mineral" terbaca
-  `b ə l u | t i s u | k a i r | m ə r a l`, sehingga air mineral hilang di M1.
-- **M3 gagal total**: deteksi kata kunci per jendela menghasilkan banyak positif palsu (presisi 0,194) dan
-  tidak ada satu kalimat pun yang benar. Dugaan penyebabnya: data latih sangat sedikit (sekitar 48 kalimat ×
+  `b ə l u | t i s u | a ʔ i r | m ə r a l`, sehingga air mineral hilang di M1.
+- **M3 hampir gagal total**: deteksi kata kunci per jendela menghasilkan banyak positif palsu (presisi 0,210),
+  dan hanya 2 dari 80 kalimat yang benar. Dugaan penyebabnya: data latih sangat sedikit (sekitar 48 kalimat ×
   3 pembicara per putaran), model dilatih dari nol, dan label batas kata dari penjajaran paksa CTC kurang
   presisi.
-- **Kalimat yang sulit untuk semua model**: 3 dari 80 kalimat salah di semua model. Sebaliknya, tidak ada
-  kalimat yang benar di semua model karena M3 tidak pernah benar. Ada 6 kalimat yang hanya berhasil
-  dikenali M2.
+- **Kalimat yang sulit untuk semua model**: 3 dari 80 kalimat salah di semua model, dan hanya 2 kalimat
+  yang benar di semua model (karena M3 hampir selalu salah). Ada 6 kalimat yang hanya berhasil dikenali M2.
 
 ---
 
@@ -460,7 +460,7 @@ Waktu dan tempat pengujian: **[ISI]**.
 ### System strengths
 - Akurat untuk domain tertutup ini: item F1 0,966, intent 98,8%, dan 86,2% kalimat benar seluruhnya,
   padahal pembicara dan kalimatnya baru bagi model.
-- Latensinya sangat kecil (31 ms p50) dan mendukung streaming, sehingga respons muncul begitu pengguna
+- Latensinya kecil (56 ms p50) dan mendukung streaming, sehingga respons muncul begitu pengguna
   berhenti bicara.
 - Berjalan lokal di browser. Audio tidak keluar dari perangkat, tidak ada biaya server, dan aplikasi bisa
   dipakai offline setelah model tersimpan di cache.
@@ -523,9 +523,9 @@ dikenali, jumlah barang tidak terbaca dari suara, dan unduhan model pertama yang
 ### Main findings
 Model streaming berbasis fonem yang di-fine-tune dengan data sedikit (sekitar 144 rekaman latih per
 putaran, dari 3 pembicara × 48 kalimat) bisa mendekati akurasi model wav2vec2 yang jauh lebih besar
-(item F1 0,966 dibanding 0,986), dengan latensi sekitar 57 kali lebih rendah (31 ms dibanding 1761 ms).
-Pengaruh terbesar datang dari fine-tune: item F1 M1 naik dari 0,808 ke 0,966, dan kalimat benar naik dari
-37,5% ke 86,2%. Whisper tiny tanpa pelatihan dan BC-ResNet yang dilatih dari nol tidak cukup akurat untuk
+(item F1 0,966 dibanding 0,986), dengan latensi sekitar 31 kali lebih rendah (56 ms dibanding 1745 ms).
+Pengaruh terbesar datang dari fine-tune: item F1 M1 naik dari 0,872 ke 0,966, dan kalimat benar naik dari
+47,5% ke 86,2%. Whisper tiny tanpa pelatihan dan BC-ResNet yang dilatih dari nol tidak cukup akurat untuk
 aplikasi ini.
 
 ### Achievement of project objectives
@@ -538,7 +538,7 @@ aplikasi ini.
 
 ### System performance
 M1 fine-tune int8: item F1 0,966 (presisi 0,994, recall 0,939), intent 98,8%, kalimat benar 86,2%, PER
-sekitar 4,6%, latensi p50/p95 31/38 ms di laptop.
+sekitar 4,4%, latensi p50/p95 56/73 ms di laptop.
 
 ### User testing findings
 **[ISI]**

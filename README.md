@@ -15,10 +15,10 @@ Hasil akhirnya (80 rekaman uji, rinciannya ada di [`dokumentasi_hasil.md`](dokum
 
 | Model | Item F1 | Kalimat benar | Latensi p50 |
 |---|---|---|---|
-| M0 Whisper tiny (+prompt) | 0,855 | 45,0% | 356 ms |
-| M1 Zipformer streaming fine-tune (int8), yang dipakai di web | 0,966 | 86,2% | 31 ms |
-| M2 wav2vec2 XLS-R Indonesia (fine-tune) | 0,986 | 93,8% | 1761 ms |
-| M3 BC-ResNet (kosakata tertutup) | 0,241 | 0,0% | 9 ms |
+| M0 Whisper tiny (+prompt) | 0,855 | 45,0% | 351 ms |
+| M1 Zipformer streaming fine-tune (int8), yang dipakai di web | 0,966 | 86,2% | 56 ms |
+| M2 wav2vec2 XLS-R Indonesia (fine-tune) | 0,986 | 93,8% | 1745 ms |
+| M3 BC-ResNet (kosakata tertutup) | 0,259 | 2,5% | 10 ms |
 
 ---
 

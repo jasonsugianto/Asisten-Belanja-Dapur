@@ -22,7 +22,7 @@ browser pengguna: HTML/JS/WASM dari Vercel + model .data (±127 MB, sekali) dari
 Keempat berkas ini berasal dari satu build yang sama. Loader `.js` menyimpan daftar isi `.data`, jadi
 kalau modelnya diganti, keempat berkas juga ikut dibuat ulang.
 
-Model yang dipakai adalah M1 fine-tune putaran 2 (fold2), karena loss val-nya paling rendah (0,145).
+Model yang dipakai adalah M1 fine-tune putaran 2 (fold2), karena loss val-nya paling rendah (0,144).
 
 ---
 
@@ -44,10 +44,10 @@ Build dikerjakan dengan notebook [`colab/sherpa_onnxWebAssembly.ipynb`](colab/sh
 
 | Hal | Nilai |
 |---|---|
-| Sumber sherpa-onnx | `k2-fsa/sherpa-onnx`, commit [ISI] |
-| Versi emscripten | [ISI], diambil dari workflow WASM di repo sherpa-onnx (cadangan 4.0.23) |
+| Sumber sherpa-onnx | `k2-fsa/sherpa-onnx`, commit `da127d8` ("Validate VAD configs against the HarmonyOS resource manager before loading", #4477) |
+| Versi emscripten | 4.0.23, diambil dari workflow WASM di repo sherpa-onnx (pemasangan 1 menit) |
 | Skrip build | `build-wasm-simd-asr.sh` |
-| Lama build | [ISI] |
+| Lama build | 25 menit 59 detik |
 
 Encoder, decoder, dan joiner int8 dari Hugging Face disalin ke `wasm/asr/assets` dengan nama
 `encoder.onnx`, `decoder.onnx`, `joiner.onnx`, dan `tokens.txt`. Nama ini dipakai karena konfigurasi
@@ -114,7 +114,7 @@ jadi perubahan nilainya baru berlaku setelah deploy ulang.
 
 Latensi yang ditampilkan di tab Riwayat dihitung dari datangnya potongan audio terakhir sampai daftar
 selesai diperbarui (dekode akhir ditambah NLU), tanpa jeda diam. Di browser angkanya lebih besar dari
-31 ms di laptop, karena WASM jalan di satu thread dan lebih lambat dari onnxruntime native.
+56 ms di laptop, karena WASM jalan di satu thread dan lebih lambat dari onnxruntime native.
 
 | Perangkat dan browser | Median latensi di tab Riwayat |
 |---|---|

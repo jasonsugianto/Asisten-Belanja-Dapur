@@ -1,7 +1,7 @@
 """Unggah model M1 fine-tune (ONNX int8) ke Hugging Face Hub untuk web TrolleyTalk.
   hf auth login                     (sekali; token dengan izin "Write")
   python unggah_model_hf.py --repo <user>/trolleytalk-m1
-Bawaan --fold 2: putaran dengan loss val terendah (0,146). Repo dibuat publik supaya browser bisa
+Bawaan --fold 2: putaran dengan loss val terendah (0,144). Repo dibuat publik supaya browser bisa
 mengunduh tanpa login. Berkas WebAssembly (.data) diunggah belakangan dari Colab (DOKUMENTASI_WEB.md)."""
 import argparse, json
 from pathlib import Path
@@ -33,7 +33,7 @@ Titik awal: `bookbot/pruned-transducer-stateless7-streaming-id`, di-fine-tune de
 (putaran {a.fold}, epoch {info.get('epoch', '?')}, loss val {info.get('val_loss', float('nan')):.3f}).
 
 Hasil 80 rekaman uji (pembicara dan kalimat baru, 5 putaran): item F1 0,966, intent 98,8%, kalimat benar 86,2%,
-latensi p50/p95 31/38 ms (laptop, CPU, 2 thread).
+latensi p50/p95 56/73 ms (laptop, CPU, 2 thread).
 
 - `onnx/`: encoder, decoder, joiner (int8) dan `tokens.txt` untuk sherpa-onnx.
 - `wasm/sherpa-onnx-wasm-main-asr.data`: model yang sama, dikemas untuk sherpa-onnx WebAssembly (dipakai web).

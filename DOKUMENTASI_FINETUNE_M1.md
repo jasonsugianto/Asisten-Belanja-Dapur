@@ -17,16 +17,17 @@ Pelatihan dikerjakan di Colab dengan notebook [`colab/finetune_m1.ipynb`](colab/
 dengan M1 versi lama yang juga diukur di laptop dengan 2 thread.
 
 Hasil akhirnya pada 80 rekaman uji (diukur di laptop): item F1 0,966, intent 98,8%, kalimat benar 86,2%,
-latensi p50/p95 31/38 ms.
+latensi p50/p95 56/73 ms.
 
 ---
 
 ## Lingkungan di Colab
 
-Pelatihan berjalan di Colab dengan GPU T4, Python 3.13, dan CUDA 13.0. Semua berkas disimpan di disk Colab
+Pelatihan berjalan di Colab dengan GPU T4, Python 3.13.18, dan CUDA 13.0. Semua berkas disimpan di disk Colab
 (`/content`), tidak di Google Drive. Keputusan ini diambil setelah unggahan ke Drive gagal tanpa pesan
 error karena kuotanya penuh. Konsekuensinya, isi `/content` hilang kalau sesi terputus, jadi tab Colab
-dibiarkan terbuka sampai semua hasil terunduh. Lima putaran pelatihan memakan waktu sekitar 1–1,5 jam.
+dibiarkan terbuka sampai semua hasil terunduh. Lima putaran pelatihan memakan waktu 21 menit 33 detik
+(sekitar 4 menit per putaran), dan ekspor ONNX 8 menit.
 
 Versi pustaka yang dipakai:
 
@@ -48,7 +49,7 @@ Berkas ONNX di `models/zipformer_id` hanya bisa dipakai untuk inferensi. Untuk f
 PyTorch `bookbot/pruned-transducer-stateless7-streaming-id` diunduh dengan `unduh_m1_pytorch.py`.
 
 Checkpoint itu lalu dicek dengan `latih_m1.py --cek`. Arsitekturnya cocok dengan resep icefall (vocab 33),
-dan loss validasi model pretrained sekitar 0,27.
+dan loss validasi model pretrained 0,336 (diukur pada 8 rekaman).
 
 ## Uji cepat
 
@@ -67,16 +68,16 @@ semua tahap berjalan. Uji ini selesai tanpa error dan val loss-nya berubah. Hasi
 | Presisi | fp16, GradScaler dengan `init_scale=1.0` |
 | Pemilihan model | Epoch dengan loss val terendah, disimpan sebagai `exp_m1/fold{i}/epoch-{n}.pt` |
 
-Di semua putaran, loss val turun 51–64% dibanding model pretrained, dengan epoch terbaik antara 14 dan 24.
-Putaran 2 punya loss val terendah (0,145), sehingga model dari putaran ini yang dipakai di web.
+Di semua putaran, loss val turun 51–65% dibanding model pretrained, dengan epoch terbaik antara 14 dan 24.
+Putaran 2 punya loss val terendah (0,144), sehingga model dari putaran ini yang dipakai di web.
 
 | Putaran | Epoch terbaik | Loss val awal → terbaik |
 |---|---|---|
 | 0 | 18 | 0,449 → 0,171 |
-| 1 | 24 | 0,385 → 0,166 |
-| 2 | 16 | 0,410 → 0,145 |
-| 3 | 14 | 0,539 → 0,264 |
-| 4 | 17 | 0,449 → 0,197 |
+| 1 | 24 | 0,385 → 0,164 |
+| 2 | 16 | 0,410 → 0,144 |
+| 3 | 14 | 0,539 → 0,265 |
+| 4 | 17 | 0,449 → 0,198 |
 
 GradScaler sesekali melewati langkah di awal pelatihan karena overflow fp16, dan ini tidak mengganggu
 hasil.
@@ -118,8 +119,8 @@ jadi membandingkan keduanya tidak adil.
 
 | Model | Item F1 | Intent | Kalimat benar | PER | Latensi p50/p95 |
 |---|---|---|---|---|---|
-| M1 tanpa fine-tune (int8) | 0,808 | 72,5% | 37,5% | 14,0% | 30/35 ms |
-| M1 fine-tune (int8) | 0,966 | 98,8% | 86,2% | 4,6% | 31/38 ms |
+| M1 tanpa fine-tune (int8) | 0,872 | 85,0% | 47,5% | 14,0% | 56/149 ms |
+| M1 fine-tune (int8) | 0,966 | 98,8% | 86,2% | 4,4% | 56/73 ms |
 
 Fine-tune menaikkan akurasi dengan jelas tanpa menambah latensi.
 
