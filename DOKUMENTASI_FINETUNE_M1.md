@@ -123,13 +123,3 @@ jadi membandingkan keduanya tidak adil.
 | M1 fine-tune (int8) | 0,966 | 98,8% | 86,2% | 4,4% | 56/73 ms |
 
 Fine-tune menaikkan akurasi dengan jelas tanpa menambah latensi.
-
-## Masalah yang muncul selama pengerjaan
-
-| Gejala | Penyebab | Perbaikan |
-|---|---|---|
-| `No such attribute 'context_size'` | `latih_m1.py` belum membaca argumen dari parser resep | `latih_m1.py` diubah agar memakai `get_parser()` dari resep |
-| Val loss sama persis sebelum dan sesudah uji cepat | GradScaler bawaan melewati semua langkah | `init_scale=1.0` seperti di icefall, ditambah hitungan langkah yang dilewati |
-| `KeyError: '<unk>'` saat ekspor | `tokens.txt` dari bookbot memakai `<UNK>` dan `<eps>` | `ekspor_m1.py` memetakan `<eps>`/`<UNK>` ke `<blk>`/`<unk>` |
-| Zip tidak muncul di Google Drive | Kuota Drive penuh dan unggahan gagal tanpa pesan | Berkas disimpan di disk Colab lalu diunduh langsung |
-| `torchaudio==2.14.0` tidak ditemukan | torchaudio tidak lagi dirilis untuk setiap versi torch | torchaudio dicopot |
