@@ -1,0 +1,206 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261211132044
+Username: K\j4s0n
+RunAs User: K\j4s0n
+Configuration Name: 
+Machine: K (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\j4s0n\AppData\Local\Programs\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 24828
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is log\laptop_run_ulang.txt
+
+
+
+Friday, December 11, 2026 1:20:44 PM
+
+
+]633;D;0]633;A]633;P;Cwd=E:\x5cspeech\x5cbelanja_asr;0b199e32-e22c-421f-8734-964973b49504PS E:\speech\belanja_asr> ]633;B
+(venv) Get-Date
+tar -xf $HOME\Downloads\m1_ft.zip -C models
+Get-ChildItem -Recurse models\m1_ft -Filter *.onnx | Measure-Object | Select-Object Count
+Get-ChildItem models\m1_ft\fold*\info.json | % { Get-Content $_ }
+
+
+Friday, December 11, 2026 2:07:20 PM
+
+
+Count : 15
+
+{
+ "fold": 0,
+ "epoch": 18,
+ "val_loss": 0.17109642059547492,
+ "val_loss_tanpa_latih": 0.44862622699845134,
+ "uji_pembicara": "spk01",
+ "model_args": "",
+ "lr": 0.004,
+ "epochs": 30
+}
+{
+ "fold": 1,
+ "epoch": 24,
+ "val_loss": 0.16365062228305885,
+ "val_loss_tanpa_latih": 0.3846100730217596,
+ "uji_pembicara": "spk02",
+ "model_args": "",
+ "lr": 0.004,
+ "epochs": 30
+}
+{
+ "fold": 2,
+ "epoch": 16,
+ "val_loss": 0.14408686652255417,
+ "val_loss_tanpa_latih": 0.4095060645635404,
+ "uji_pembicara": "spk03",
+ "model_args": "",
+ "lr": 0.004,
+ "epochs": 30
+}
+{
+ "fold": 3,
+ "epoch": 14,
+ "val_loss": 0.2650634837884459,
+ "val_loss_tanpa_latih": 0.5391559435235485,
+ "uji_pembicara": "spk04",
+ "model_args": "",
+ "lr": 0.004,
+ "epochs": 30
+}
+{
+ "fold": 4,
+ "epoch": 17,
+ "val_loss": 0.19849218188039483,
+ "val_loss_tanpa_latih": 0.4485691132346281,
+ "uji_pembicara": "spk05",
+ "model_args": "",
+ "lr": 0.004,
+ "epochs": 30
+}
+
+
+]633;D;0]633;A]633;P;Cwd=E:\x5cspeech\x5cbelanja_asr;0b199e32-e22c-421f-8734-964973b49504PS E:\speech\belanja_asr> ]633;B
+(venv) python run_m1_zipformer.py --int8 --out hasil/m1_int8.csv
+
+
+]633;D;0]633;A]633;P;Cwd=E:\x5cspeech\x5cbelanja_asr;0b199e32-e22c-421f-8734-964973b49504PS E:\speech\belanja_asr> ]633;B
+(venv) python run_m1_zipformer.py --model-dir models/m1_ft/fold0 --int8 --speakers spk01 --nama M1_finetune_int8 --out hasil/m1_ft_f0.csv
+python run_m1_zipformer.py --model-dir models/m1_ft/fold1 --int8 --speakers spk02 --nama M1_finetune_int8 --out hasil/m1_ft_f1.csv
+python run_m1_zipformer.py --model-dir models/m1_ft/fold2 --int8 --speakers spk03 --nama M1_finetune_int8 --out hasil/m1_ft_f2.csv
+python run_m1_zipformer.py --model-dir models/m1_ft/fold3 --int8 --speakers spk04 --nama M1_finetune_int8 --out hasil/m1_ft_f3.csv
+python run_m1_zipformer.py --model-dir models/m1_ft/fold4 --int8 --speakers spk05 --nama M1_finetune_int8 --out hasil/m1_ft_f4.csv
+python gabung_hasil.py hasil/m1_ft_f0.csv hasil/m1_ft_f1.csv hasil/m1_ft_f2.csv hasil/m1_ft_f3.csv hasil/m1_ft_f4.csv -o hasil/m1_finetune_full.csv
+Get-Date
+
+
+
+
+
+
+
+
+Friday, December 11, 2026 2:16:56 PM
+
+
+]633;D;0]633;A]633;P;Cwd=E:\x5cspeech\x5cbelanja_asr;0b199e32-e22c-421f-8734-964973b49504PS E:\speech\belanja_asr> ]633;B
+(venv) python unggah_model_hf.py --repo kalvaa/trolleytalk-m1 --fold 2
+
+
+]633;D;0]633;A]633;P;Cwd=E:\x5cspeech\x5cbelanja_asr;0b199e32-e22c-421f-8734-964973b49504PS E:\speech\belanja_asr> ]633;B
+(venv) tar -xf $HOME\Downloads\sherpa_web.zip -C web\public\sherpa
+Get-ChildItem web\public\sherpa | Select-Object Name, Length
+
+
+
+Name                             Length
+----                             ------
+README.md                           525
+sherpa-onnx-asr.js                57659
+sherpa-onnx-wasm-main-asr.js      82686
+sherpa-onnx-wasm-main-asr.wasm 14747322
+
+
+]633;D;0]633;A]633;P;Cwd=E:\x5cspeech\x5cbelanja_asr;0b199e32-e22c-421f-8734-964973b49504PS E:\speech\belanja_asr> ]633;B
+(venv) Get-Date
+Expand-Archive -Force $HOME\Downloads\m2_hasil.zip hasil
+
+
+Friday, December 11, 2026 3:32:05 PM
+
+
+]633;D;0]633;A]633;P;Cwd=E:\x5cspeech\x5cbelanja_asr;0b199e32-e22c-421f-8734-964973b49504PS E:\speech\belanja_asr> ]633;B
+(venv) Get-Date
+python run_m0_whisper.py --out hasil/m0_tiny.csv
+python run_m0_whisper.py --prompt --out hasil/m0_tiny_prompt.csv
+python reparse.py hasil/m0_tiny.csv
+python reparse.py hasil/m0_tiny_prompt.csv
+
+
+Friday, December 11, 2026 3:32:20 PM
+
+
+
+
+
+
+]633;D;0]633;A]633;P;Cwd=E:\x5cspeech\x5cbelanja_asr;0b199e32-e22c-421f-8734-964973b49504PS E:\speech\belanja_asr> ]633;B
+(venv) Get-Date
+python latih_m3.py --uji-cepat
+python latih_m3.py
+Get-Date
+
+
+Friday, December 11, 2026 3:37:43 PM
+
+
+Friday, December 11, 2026 4:08:09 PM
+
+
+]633;D;0]633;A]633;P;Cwd=E:\x5cspeech\x5cbelanja_asr;0b199e32-e22c-421f-8734-964973b49504PS E:\speech\belanja_asr> ]633;B
+(venv) python ekspor_nlu_web.py
+cd web
+npm install
+npm run cek-nlu
+npm run build
+npm run dev
+
+
+
+
+
+
+  VITE v7.3.8  ready in 208 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+(venv) TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+]633;D;0]633;A]633;P;Cwd=E:\x5cspeech\x5cbelanja_asr\x5cweb;0b199e32-e22c-421f-8734-964973b49504PS E:\speech\belanja_asr\web> ]633;B
+(venv) python evaluasi.py --uji80
+python buat_dokumentasi.py
+Get-Date
+Stop-Transcript
+git add hasil colab log web/public/sherpa web/public/nlu_patterns.json web/package-lock.json dokumentasi_hasil.md perbandingan_80.csv models/m3_bcresnet_f*.pt
+git status
+git commit -m "Run ulang semua model"
+git push origin main
+
+
+
+
+Friday, December 11, 2026 4:23:46 PM
+**********************
+Windows PowerShell transcript end
+End time: 20261211162346
+**********************
