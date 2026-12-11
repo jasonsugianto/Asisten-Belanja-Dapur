@@ -202,6 +202,8 @@ Aplikasi web TrolleyTalk (`web/src/main.js`) punya empat halaman:
 ### Development environment
 - M1 dan M2 dilatih di Google Colab dengan GPU. Untuk M1 dipakai T4, dan lima putaran fine-tune selesai
   dalam 21,5 menit (sekitar 4 menit per putaran). M2 butuh sekitar 26 menit untuk lima putaran.
+- M3 dilatih dari nol di CPU laptop, sekitar 6 menit per putaran (sekitar 30 menit untuk uji cepat dan lima
+  putaran). Epoch terbaik per putaran: 30, 15, 40, 40, dan 35.
 - Evaluasi dan pengukuran latensi M0, M1, dan M3 dilakukan di laptop. M2 diukur di CPU Colab.
 - Aplikasi web dikembangkan dengan Node.js dan Vite (dev server lokal), lalu di-deploy ke Vercel.
 

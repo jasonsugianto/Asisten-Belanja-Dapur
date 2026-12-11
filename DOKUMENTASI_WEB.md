@@ -71,7 +71,7 @@ Tiga berkas kecil lainnya (`.js`, `.js`, `.wasm`) diunduh dan dimasukkan ke `web
 Web dijalankan di laptop dengan Node.js v24.18.0 dan Vite 7.
 
 - `ekspor_nlu_web.py` membuat `web/public/nlu_patterns.json`, berisi fonem setiap barang dan kata perintah
-  dari g2p_id.
+  dari g2p_id: 93 pola (67 di antaranya untuk barang dan nama lainnya) dan 7 pasangan fonem berbiaya murah.
 - `npm run cek-nlu` membandingkan NLU JavaScript dengan NLU Python pada 400 rekaman. Hasilnya 400 sama dan
   0 beda, jadi akurasi dari evaluasi berlaku juga untuk aplikasi.
 - Di dev server lokal, kalimat seperti "Tolong catat susu dan telur", "Telur sudah diambil", dan "Batal beli

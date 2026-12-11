@@ -232,7 +232,7 @@ M2 dilatih di Colab dengan GPU. Uji cepat dijalankan lebih dulu, lalu lima putar
 
 Batas waktu tiap kata dicari dengan forced alignment (`potong_kata.py`), lalu dilebarkan oleh
 `perbaiki_segmen.py`. Potongan kata di `cek_klip/` didengar manual untuk mengecek hasilnya
-(`periksa_segmen.py`). Setelah uji cepat, M3 dilatih dari nol dengan `latih_m3.py` dan hasilnya ditulis ke
+(`periksa_segmen.py`). Setelah uji cepat, M3 dilatih dari nol di CPU laptop dengan `latih_m3.py` (sekitar 30 menit) dan hasilnya ditulis ke
 `hasil/m3_bcresnet.csv`.
 
 ### 6. Evaluasi dan dokumentasi
