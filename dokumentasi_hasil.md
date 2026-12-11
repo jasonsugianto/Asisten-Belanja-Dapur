@@ -1,6 +1,6 @@
 # Dokumentasi Hasil Uji Empat Model
 
-Berkas ini dibuat oleh `buat_dokumentasi.py` pada 2026-12-11 16:31. Keempat model diuji pada **80 rekaman uji yang sama**, yaitu pasangan pembicara dan kalimat yang tidak pernah dipakai saat pelatihan.
+Berkas ini dibuat oleh `buat_dokumentasi.py` pada 2026-12-11 20:11. Keempat model diuji pada **80 rekaman uji yang sama**, yaitu pasangan pembicara dan kalimat yang tidak pernah dipakai saat pelatihan.
 
 ## 1. Ringkasan metrik
 
@@ -44,7 +44,7 @@ WER, CER, dan PER memakai `error_rate()` di `metrics.py`: jumlah edit distance d
 - **M1 Zipformer streaming tanpa fine-tune (int8)**: wortel (4), apel (3), bawang merah (2), sawi (2), jus jeruk (2), cabai (2)
 - **M1 Zipformer streaming fine-tune (int8)**: tahu (1), jahe (1), cabai (1), apel (1), air mineral (1), mie instan (1)
 - **M2 wav2vec2 XLS-R Indonesia (fine-tune)**: tepung beras (1), mie instan (1), teh celup (1), brokoli (1)
-- **M3 BC-ResNet (kosakata tertutup)**: susu (5), telur (5), cabai (4), minyak goreng (4), wortel (4), ikan (3)
+- **M3 BC-ResNet (kosakata tertutup)**: telur (5), susu (5), cabai (4), minyak goreng (4), wortel (4), ikan (3)
 
 ## 4. Contoh keluaran per model
 
