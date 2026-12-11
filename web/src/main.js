@@ -22,7 +22,7 @@ let nlu = null, pengenal = null, pendengar = null, timerToast = 0, timerBerhasil
 const level = new Array(28).fill(-70);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const urlModel = () => state.pengaturan.urlModel || URL_MODEL_BAWAAN;
+const urlModel = () => URL_MODEL_BAWAAN;
 const jam = (t) => new Date(t).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
 
 // ---------------------------------------------------------------- suara
@@ -184,7 +184,7 @@ function barisItem(it) {
     </button>
     <button class="isi-item" data-aksi="detail" data-id="${it.id}">
       <span class="ubin">${info.ikon}</span>
-      <span class="nama-item"><b>${esc(label(it.nama))}</b><small>${esc(it.jumlah || it.kategori)}</small></span>
+      <span class="nama-item"><b>${esc(label(it.nama))}</b><small>${esc(it.kategori)}</small></span>
       <span class="panah">${ikon.kanan()}</span>
     </button>
   </li>`;
@@ -265,17 +265,13 @@ function sheet() {
     const info = infoBarang(it.nama);
     isi = `
       <div class="detail-kepala"><span class="ubin besar">${info.ikon}</span><div><h3>${esc(label(it.nama))}</h3><p>${esc(it.kategori)}</p></div></div>
-      <label class="field">Jumlah / catatan<input id="jumlah" value="${esc(it.jumlah)}" placeholder="mis. 1 liter, 2 pack" maxlength="40"></label>
       <button class="tombol utama" data-aksi="toggle" data-id="${it.id}">${it.sudah ? 'Tandai belum dibeli' : 'Tandai sudah dibeli'}</button>
       <button class="tombol bahaya" data-aksi="hapus-item" data-id="${it.id}">${ikon.sampah()} Hapus dari daftar</button>`;
   } else {
     const p = state.pengaturan;
     isi = `
       <h3>Pengaturan</h3>
-      <div class="info-model"><b>Model suara</b><p>M1 Zipformer streaming fine-tune (int8), berjalan di browser dengan sherpa-onnx WebAssembly.</p>
-        <p>Status: ${pengenal ? 'siap' : ui.suara.status === 'memuat' ? 'sedang dimuat' : 'belum dimuat'}</p></div>
-      <label class="field">URL model (.data)<input id="url-model" value="${esc(p.urlModel)}" placeholder="${esc(URL_MODEL_BAWAAN || 'https://huggingface.co/<user>/trolleytalk-m1/resolve/main/wasm/sherpa-onnx-wasm-main-asr.data')}"></label>
-      <p class="catatan">Kosongkan untuk memakai URL bawaan${URL_MODEL_BAWAAN ? '' : ' (belum diatur di Vercel)'}. Perubahan berlaku setelah halaman dimuat ulang.</p>
+      <div class="info-model"><b>Model suara</b><p>M1 Zipformer streaming fine-tune (int8), berjalan di browser dengan sherpa-onnx WebAssembly.</p></div>
       <label class="field">Jeda diam sebelum diproses: <b id="nilai-jeda">${p.jedaDiamMs} ms</b>
         <input id="jeda" type="range" min="400" max="1500" step="100" value="${p.jedaDiamMs}"></label>
       <label class="field">Sensitivitas mikrofon
@@ -347,10 +343,7 @@ app.addEventListener('click', async (ev) => {
 
 app.addEventListener('input', (ev) => {
   const t = ev.target;
-  if (t.id === 'jumlah' && ui.sheet?.jenis === 'item') {
-    const it = state.items.find((x) => x.id === ui.sheet.id);
-    if (it) { it.jumlah = t.value; localStorage.setItem('trolleytalk:v1', JSON.stringify(state)); }
-  } else if (t.id === 'jeda') {
+  if (t.id === 'jeda') {
     state.pengaturan.jedaDiamMs = Number(t.value);
     document.getElementById('nilai-jeda').textContent = `${t.value} ms`;
     localStorage.setItem('trolleytalk:v1', JSON.stringify(state));
@@ -359,10 +352,9 @@ app.addEventListener('input', (ev) => {
 
 app.addEventListener('change', (ev) => {
   const t = ev.target;
-  if (t.id === 'url-model') state.pengaturan.urlModel = t.value.trim();
-  else if (t.id === 'sensitivitas') state.pengaturan.sensitivitas = t.value;
+  if (t.id === 'sensitivitas') state.pengaturan.sensitivitas = t.value;
   else if (t.id === 'fonem') state.pengaturan.tampilkanFonem = t.checked;
-  else return;                    // jumlah & jeda sudah disimpan saat 'input'; render ulang di sini memutus klik
+  else return;                    // jeda sudah disimpan saat 'input'; render ulang di sini memutus klik
   simpan();
 });
 

@@ -44,7 +44,7 @@ async function unduhModel(url, onProgress) {
   } catch { cache = null; }                                     // Cache Storage tidak tersedia (mis. mode privat)
 
   const r = await fetch(url);
-  if (!r.ok) throw new Error(`Model tidak bisa diunduh (HTTP ${r.status}). Periksa URL model di Pengaturan.`);
+  if (!r.ok) throw new Error(`Model tidak bisa diunduh (HTTP ${r.status}). Periksa koneksi internet lalu coba lagi.`);
   const total = Number(r.headers.get('content-length')) || 0;
   const reader = r.body.getReader();
   const bagian = []; let dapat = 0;
@@ -88,7 +88,7 @@ export function muatPengenal(urlData, onProgress = () => {}) {
 }
 
 async function muat(urlData, onProgress) {
-  if (!urlData) throw new Error('URL model belum diatur. Buka Pengaturan (ikon roda gigi).');
+  if (!urlData) throw new Error('URL model belum diatur.');
   const base = new URL('sherpa/', document.baseURI).href;
   let data = await unduhModel(urlData, onProgress);
   onProgress({ tahap: 'inisialisasi' });

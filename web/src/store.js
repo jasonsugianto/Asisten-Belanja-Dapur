@@ -2,12 +2,15 @@
 import { infoBarang, label } from './catalog.js';
 
 const KUNCI = 'trolleytalk:v1';
-export const PENGATURAN_AWAL = { jedaDiamMs: 700, sensitivitas: 'sedang', tampilkanFonem: true, urlModel: '' };
+export const PENGATURAN_AWAL = { jedaDiamMs: 700, sensitivitas: 'sedang', tampilkanFonem: true };
 
 function muat() {
   try {
     const s = JSON.parse(localStorage.getItem(KUNCI) || '{}');
-    return { items: s.items || [], riwayat: s.riwayat || [], pengaturan: { ...PENGATURAN_AWAL, ...(s.pengaturan || {}) } };
+    // buang field lama (urlModel, jumlah) dari data yang tersimpan sebelum fitur itu dihapus
+    const { urlModel, ...pengaturan } = s.pengaturan || {};
+    const items = (s.items || []).map(({ jumlah, ...it }) => it);
+    return { items, riwayat: s.riwayat || [], pengaturan: { ...PENGATURAN_AWAL, ...pengaturan } };
   } catch {
     return { items: [], riwayat: [], pengaturan: { ...PENGATURAN_AWAL } };
   }
@@ -25,7 +28,7 @@ const cari = (nama) => state.items.find((x) => x.nama === nama);
 
 function tambahItem(nama, sudah = false) {
   const { kategori } = infoBarang(nama);
-  const it = { id: crypto.randomUUID?.() || String(Date.now() + Math.random()), nama, kategori, jumlah: '', sudah, dibuat: Date.now() };
+  const it = { id: crypto.randomUUID?.() || String(Date.now() + Math.random()), nama, kategori, sudah, dibuat: Date.now() };
   state.items.push(it);
   return it;
 }

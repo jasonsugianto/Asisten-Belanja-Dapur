@@ -207,4 +207,3 @@ main { padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 14px;
 .saklar input { width: 18px; height: 18px; accent-color: var(--primary); }
 .info-model { background: var(--permukaan); border-radius: 12px; padding: 12px; font-size: 0.85rem; line-height: 1.4; }
 .info-model p { color: var(--teks-2); margin-top: 4px; }
-.catatan { font-size: 0.78rem; color: var(--teks-2); margin-top: -8px; }
