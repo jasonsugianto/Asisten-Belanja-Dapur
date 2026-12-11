@@ -317,6 +317,10 @@ pada 80 rekaman yang sama.
 - **Latensi p50/p95/maks** (ms): untuk model streaming dihitung sejak potongan audio terakhir diterima,
   sedangkan untuk M0 dan M2 berupa waktu memproses satu kalimat utuh.
 
+Semua metrik di atas dihitung oleh `evaluasi.py --uji80` dari berkas di `hasil/`. WER, CER, dan PER memakai
+fungsi `error_rate()` di `metrics.py`, yaitu jumlah edit distance (Levenshtein) dibagi jumlah token di naskah
+acuan, dengan token berupa kata, karakter, atau fonem.
+
 ### Results
 | Model | Item F1 | Presisi | Recall | Intent | Kalimat benar |
 |---|---|---|---|---|---|

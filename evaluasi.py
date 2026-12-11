@@ -44,7 +44,10 @@ for path in files:
         extra = f"PER~{per:.1%} (terhadap fonem g2p, perkiraan)"
     elif rows[0].get("hyp"):
         wer = error_rate([normalize(r["ref"]).split() for r in rows], [normalize(r["hyp"]).split() for r in rows])
-        extra = f"WER {wer:.1%}"
+        # CER: per karakter setelah normalisasi yang sama, tanpa spasi
+        cer = error_rate([list(normalize(r["ref"]).replace(" ", "")) for r in rows],
+                         [list(normalize(r["hyp"]).replace(" ", "")) for r in rows])
+        extra = f"WER {wer:.1%} | CER {cer:.1%}"
     print("=" * 78)
     print(f"{name}   ({path}, {len(rows)} rekaman{', pembicara ' + ' '.join(spk_filter) if spk_filter else ''})")
     print(f"  item F1 {s['item_F1']:.3f} (P {s['item_P']:.3f} R {s['item_R']:.3f}) | "

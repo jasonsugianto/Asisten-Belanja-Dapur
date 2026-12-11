@@ -11,7 +11,7 @@ def edit_distance(ref, hyp):
 
 
 def error_rate(refs, hyps):
-    """WER bila daftar kata, PER bila daftar fonem. refs/hyps: list of list."""
+    """WER bila daftar kata, PER bila daftar fonem, CER bila daftar karakter. refs/hyps: list of list."""
     err = sum(edit_distance(r, h) for r, h in zip(refs, hyps))
     return err / max(sum(len(r) for r in refs), 1)
 
