@@ -31,6 +31,7 @@ Hasil akhirnya (80 rekaman uji, rinciannya ada di [`dokumentasi_hasil.md`](dokum
 | [`DOKUMENTASI_WEB.md`](DOKUMENTASI_WEB.md) | Build WebAssembly, Hugging Face, dan deploy Vercel |
 | [`DOKUMENTASI_FINETUNE_M1.md`](DOKUMENTASI_FINETUNE_M1.md) | Proses fine-tune M1 di Colab |
 | [`DOKUMENTASI_LATIH_M2.md`](DOKUMENTASI_LATIH_M2.md) | Proses fine-tune M2 di Colab |
+| [`colab/`](colab/) | Notebook Colab yang dipakai untuk fine-tune M1, latih M2, dan build WebAssembly |
 | Bagian [Alur kerja](#alur-kerja-dari-awal) di bawah | Urutan pengerjaan dari dataset sampai web |
 
 ---
@@ -73,6 +74,7 @@ Asisten-Belanja-Dapur/
 ├── hasil/                        ← keluaran tiap model (CSV per rekaman) untuk evaluasi
 ├── hasil_uji/                    ← keluaran mode --uji-cepat, tidak dipakai di laporan
 │
+├── colab/                        ← notebook Colab: finetune_m1, latih_m2_colab, sherpa-onnxWebAssembly
 ├── *.py                          ← skrip, pengelompokannya ada di bawah
 └── web/                          ← aplikasi TrolleyTalk (Vite + JavaScript)
 ```

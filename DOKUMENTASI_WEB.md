@@ -40,7 +40,7 @@ Write.
 
 ## 2. Build sherpa-onnx WebAssembly di Colab
 
-Build dikerjakan di runtime Colab biasa (CPU) karena GPU tidak dibutuhkan.
+Build dikerjakan dengan notebook [`colab/sherpa-onnxWebAssembly.ipynb`](colab/sherpa-onnxWebAssembly.ipynb) di runtime Colab biasa (CPU), karena GPU tidak dibutuhkan.
 
 | Hal | Nilai |
 |---|---|

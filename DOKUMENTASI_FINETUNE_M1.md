@@ -13,7 +13,7 @@ git clone repo  ->  unduh_m1_pytorch.py                    ┌──>  run_m1_zi
                     ekspor_m1.py  ->  m1_ft.zip  (unduh) ──┘
 ```
 
-Pelatihan dikerjakan di Colab. Evaluasi dan pengukuran latensi dikerjakan di laptop, supaya angkanya setara
+Pelatihan dikerjakan di Colab dengan notebook [`colab/finetune_m1.ipynb`](colab/finetune_m1.ipynb). Evaluasi dan pengukuran latensi dikerjakan di laptop, supaya angkanya setara
 dengan M1 versi lama yang juga diukur di laptop dengan 2 thread.
 
 Hasil akhirnya pada 80 rekaman uji (diukur di laptop): item F1 0,966, intent 98,8%, kalimat benar 86,2%,
