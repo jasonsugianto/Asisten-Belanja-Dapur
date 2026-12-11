@@ -74,7 +74,7 @@ Asisten-Belanja-Dapur/
 ├── hasil/                        ← keluaran tiap model (CSV per rekaman) untuk evaluasi
 ├── hasil_uji/                    ← keluaran mode --uji-cepat, tidak dipakai di laporan
 │
-├── colab/                        ← notebook Colab: finetune_m1, latih_m2_colab, sherpa-onnxWebAssembly
+├── colab/                        ← notebook Colab: finetune_m1, latih_m2, sherpa_onnxWebAssembly
 ├── *.py                          ← skrip, pengelompokannya ada di bawah
 └── web/                          ← aplikasi TrolleyTalk (Vite + JavaScript)
 ```
