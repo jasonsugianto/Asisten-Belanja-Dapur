@@ -20,3 +20,5 @@ models/m1_pytorch/
 models/m1_ft/
 exp_m1/
 exp_m1_uji/
+
+log/
