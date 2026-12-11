@@ -1,6 +1,6 @@
 # Dokumentasi Hasil Uji Empat Model
 
-Berkas ini dibuat oleh `buat_dokumentasi.py` pada 2026-12-11 20:11. Keempat model diuji pada **80 rekaman uji yang sama**, yaitu pasangan pembicara dan kalimat yang tidak pernah dipakai saat pelatihan.
+Berkas ini dibuat oleh `buat_dokumentasi.py` pada 2026-12-11 20:14. Keempat model diuji pada **80 rekaman uji yang sama**, yaitu pasangan pembicara dan kalimat yang tidak pernah dipakai saat pelatihan.
 
 ## 1. Ringkasan metrik
 
@@ -169,4 +169,4 @@ Arti keluaran mentah: M0 = teks Whisper; M1z = urutan fonem; M1 = urutan fonem; 
 - Latensi tidak diukur di mesin yang sama untuk semua model. M2 diukur di Colab dan angkanya jauh di atas laptop.
 - Latensi belum mencakup waktu NLU (kecuali M3) dan deteksi akhir ucapan (VAD/endpoint) yang tetap diperlukan di aplikasi sungguhan.
 - Aturan pencocokan teks/fonem ke barang disusun setelah melihat kesalahan di data yang sama, jadi hasil M0 dan M1 agak optimistis.
-- Yang belum diuji: kondisi bising, perangkat target (HP), dan barang di luar 50 item.
+

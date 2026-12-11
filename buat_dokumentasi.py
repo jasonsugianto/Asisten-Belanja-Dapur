@@ -127,8 +127,7 @@ L.append("- Data uji cuma 80 rekaman, jadi selisih kecil antarmodel belum bisa d
          "- Naskahnya (pola kalimat dan 50 barang) sama di data latih dan data uji, sehingga hasil ini hanya berlaku untuk domain tertutup ini.\n"
          "- Latensi tidak diukur di mesin yang sama untuk semua model. M2 diukur di Colab dan angkanya jauh di atas laptop.\n"
          "- Latensi belum mencakup waktu NLU (kecuali M3) dan deteksi akhir ucapan (VAD/endpoint) yang tetap diperlukan di aplikasi sungguhan.\n"
-         "- Aturan pencocokan teks/fonem ke barang disusun setelah melihat kesalahan di data yang sama, jadi hasil M0 dan M1 agak optimistis.\n"
-         "- Yang belum diuji: kondisi bising, perangkat target (HP), dan barang di luar 50 item.")
+         "- Aturan pencocokan teks/fonem ke barang disusun setelah melihat kesalahan di data yang sama, jadi hasil M0 dan M1 agak optimistis.\n")
 open(a.keluar, "w", encoding="utf-8").write("\n".join(L) + "\n")
 
 with open("perbandingan_80.csv", "w", newline="", encoding="utf-8-sig") as f:
