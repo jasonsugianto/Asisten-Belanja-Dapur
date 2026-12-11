@@ -43,7 +43,8 @@ di perangkat pengguna sendiri tanpa server ASR?
 ### Project scope
 - Bahasa Indonesia dengan domain tertutup: **50 barang dapur** dan **3 intent** (`tambah`, `centang`, `hapus`).
 - Satu ucapan boleh berisi lebih dari satu barang. Rata-ratanya 2,25 barang per kalimat.
-- Jumlah dan satuan ("dua liter") tidak diambil dari suara, tetapi bisa diisi manual di aplikasi.
+- Aplikasi hanya mencatat nama barang. Jumlah dan satuan ("dua liter") tidak diambil dari suara dan tidak
+  bisa diisi manual.
 - Di luar cakupan: barang selain 50 item tadi, percakapan bebas, dan pengujian formal di tempat bising.
 
 ---
@@ -191,9 +192,10 @@ jeda diam.
 Aplikasi web TrolleyTalk (`web/src/main.js`) punya empat halaman:
 - **Beranda**: tombol mikrofon, indikator level suara, fonem parsial, dan notifikasi hasil perintah.
 - **Daftar**: barang belanja yang dikelompokkan per kategori dengan ikon (`catalog.js`), status centang,
-  dan detail barang (jumlahnya diisi manual).
+  dan detail barang (tandai sudah/belum dibeli atau hapus).
 - **Riwayat**: perintah yang sudah dikenali beserta latensinya.
-- **Pengaturan**: jeda diam, sensitivitas mikrofon, tampilan fonem, URL model, dan tombol hapus cache model.
+- **Pengaturan**: jeda diam, sensitivitas mikrofon, tampilan fonem, tombol hapus cache model, dan tombol
+  kosongkan daftar. URL model tetap memakai URL bawaan dan tidak bisa diganti pengguna.
 
 ---
 

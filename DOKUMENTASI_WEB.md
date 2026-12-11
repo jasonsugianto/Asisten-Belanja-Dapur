@@ -57,12 +57,15 @@ Hasil build lalu diperiksa. `sherpa-onnx-asr.js` memuat `createOnlineRecognizer`
 `./tokens.txt`, `getResult`, dan `inputFinished`. Loader-nya memakai `getPreloadedPackage` dan tidak memakai
 `SharedArrayBuffer`. Kode web di `src/asr.js` disesuaikan dengan API versi ini.
 
-Berkas `.data` diunggah ke folder `wasm/` di repo Hugging Face. Alamat unduhnya dipakai sebagai
-`VITE_MODEL_DATA_URL`:
+Berkas `.data` diunggah ke folder `wasm/` di repo Hugging Face. Alamat unduhnya ditulis sebagai URL bawaan
+di `web/src/config.js`:
 
 ```
 https://huggingface.co/kalvaa/trolleytalk-m1/resolve/main/wasm/sherpa-onnx-wasm-main-asr.data
 ```
+
+Pengguna tidak bisa mengganti URL ini dari aplikasi. Variabel lingkungan `VITE_MODEL_DATA_URL` bersifat
+opsional; kalau diisi, nilainya menimpa URL bawaan saat build.
 
 Tiga berkas kecil lainnya (`.js`, `.js`, `.wasm`) diunduh dan dimasukkan ke `web/public/sherpa/`.
 
@@ -78,7 +81,7 @@ Web dijalankan di laptop dengan Node.js v24.18.0 dan Vite 7.
 - Build produksi (`npm run build`) selesai tanpa error: ya.
 
 Berkas `web/public/sherpa/`, `web/public/nlu_patterns.json`, dan `web/package-lock.json` di-commit ke repo.
-`.env.local` yang berisi `VITE_MODEL_DATA_URL` tidak ikut karena ada di `.gitignore`.
+`.env.local` (bila dipakai untuk mengisi `VITE_MODEL_DATA_URL`) tidak ikut karena ada di `.gitignore`.
 
 ## 4. Deploy ke Vercel
 
@@ -90,7 +93,7 @@ Proyek Vercel dibuat dari repo GitHub `Asisten-Belanja-Dapur`.
 | Framework Preset | Vite |
 | Build command | `npm run build` |
 | Output | `dist` |
-| Environment variable | `VITE_MODEL_DATA_URL` berisi alamat `.data` di bagian 2 |
+| Environment variable | `VITE_MODEL_DATA_URL` (opsional) berisi alamat `.data` di bagian 2; tanpa variabel ini dipakai URL bawaan di `src/config.js` |
 | Branch produksi | `main` |
 | URL produksi | https://asisten-belanja-dapur.vercel.app |
 
@@ -117,8 +120,8 @@ Delapan dari sepuluh perintah dikenali benar seluruhnya, termasuk ketiga kalimat
 satu entri "Tidak dikenali" (fonem `m e | l a i`, 40 ms) yang bukan perintah dari daftar di atas, kemungkinan
 potongan suara di antara dua perintah. Latensi 11 entri di Riwayat berkisar 40–86 ms dengan median 76 ms.
 
-Setiap push ke `main` memicu deployment baru. Nilai `VITE_MODEL_DATA_URL` dimasukkan ke kode saat build,
-jadi perubahan nilainya baru berlaku setelah deploy ulang.
+Setiap push ke `main` memicu deployment baru. URL model (bawaan di `src/config.js` atau dari
+`VITE_MODEL_DATA_URL`) dimasukkan ke kode saat build, jadi perubahannya baru berlaku setelah deploy ulang.
 
 ---
 
@@ -150,8 +153,9 @@ selesai diperbarui (dekode akhir ditambah NLU), tanpa jeda diam. Di browser angk
   baru). Di iPhone dengan memori kecil, model sebesar ini bisa gagal dimuat.
 - Awal dan akhir ucapan dideteksi dari energi suara, sehingga mudah terganggu di tempat ramai. Jeda diam
   dan sensitivitas bisa diatur di Pengaturan.
-- Yang dikenali hanya 50 barang di `nlu.py`. Jumlah barang ("dua liter") tidak dibaca dari suara, tetapi
-  bisa diisi manual di detail barang.
+- Yang dikenali hanya 50 barang di `nlu.py`. Aplikasi hanya mencatat nama barang; jumlah atau satuan
+  ("dua liter") tidak dibaca dari suara dan tidak bisa diisi manual.
+- URL model tetap (bawaan) dan tidak bisa diganti pengguna dari Pengaturan.
 
 ## Isi folder `web/`
 
@@ -159,7 +163,7 @@ selesai diperbarui (dekode akhir ditambah NLU), tanpa jeda diam. Di browser angk
 |---|---|
 | `index.html`, `src/style.css` | Halaman dan gaya (palet warna TrolleyTalk) |
 | `src/main.js` | Tampilan: Beranda, Daftar, Riwayat, Pengaturan, detail barang, notifikasi |
-| `src/config.js` | URL model bawaan dari `VITE_MODEL_DATA_URL` dan ukuran model |
+| `src/config.js` | URL model bawaan (bisa ditimpa `VITE_MODEL_DATA_URL` saat build) dan ukuran model |
 | `src/asr.js` | Unduh dan cache model, memuat sherpa-onnx WASM |
 | `src/voice.js` | Mikrofon, konversi ke 16 kHz, deteksi awal/akhir ucapan, streaming ke model |
 | `src/nlu.js` | NLU fonem (port dari Python) |
