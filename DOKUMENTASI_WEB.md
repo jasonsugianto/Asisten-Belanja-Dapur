@@ -98,8 +98,7 @@ Proyek Vercel dibuat dari repo GitHub `Asisten-Belanja-Dapur`.
 
 Setelah deploy, situs produksi dicoba di laptop yang sama (Intel Core i7-13620H, RAM 16 GB, Windows 11) dengan
 Chrome 158.0.8127.108. Sebelum mencoba, model lama di penyimpanan browser dihapus lewat Pengaturan, riwayat
-dikosongkan, dan pengaturan dibiarkan bawaan (jeda diam 700 ms, sensitivitas sedang). Lama unduhan model
-pertama: [ISI].
+dikosongkan, dan pengaturan dibiarkan bawaan (jeda diam 700 ms, sensitivitas sedang).
 
 | No | Ucapan | Hasil | Latensi |
 |---|---|---|---|

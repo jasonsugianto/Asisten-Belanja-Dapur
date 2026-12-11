@@ -208,7 +208,7 @@ Aplikasi web TrolleyTalk (`web/src/main.js`) punya empat halaman:
 - Aplikasi web dikembangkan dengan Node.js dan Vite (dev server lokal), lalu di-deploy ke Vercel.
 
 ### Hardware
-- Laptop evaluasi: Intel64 Family 6 Model 186 Stepping 2 GenuineIntel ~2400 Mhz, 16 GB, Windows 11.
+- Laptop evaluasi: Intel Core i7-13620H (generasi ke-13), RAM 16 GB, Windows 11 Home Single Language.
 - Colab: GPU NVIDIA T4 untuk pelatihan, CPU Colab untuk latensi M2.
 - Uji web oleh pengembang: laptop yang sama dengan Chrome 158.0.8127.108.
 
