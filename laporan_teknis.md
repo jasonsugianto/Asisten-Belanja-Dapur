@@ -210,9 +210,10 @@ Aplikasi web TrolleyTalk (`web/src/main.js`) punya empat halaman:
 ### Hardware
 - Laptop evaluasi: Intel64 Family 6 Model 186 Stepping 2 GenuineIntel ~2400 Mhz, 16 GB, Windows 11.
 - Colab: GPU NVIDIA T4 untuk pelatihan, CPU Colab untuk latensi M2.
+- Uji web oleh pengembang: laptop yang sama dengan Chrome 158.0.8127.108.
 
 ### Software
-Python 3.10 ke atas, ffmpeg, Node.js, browser modern yang mendukung WebAssembly SIMD dan AudioWorklet, serta
+Python 3.12.4 di laptop dan 3.13.18 di Colab, ffmpeg, Node.js v24.18.0, browser modern yang mendukung WebAssembly SIMD dan AudioWorklet, serta
 emscripten untuk build WASM di Colab.
 
 ### Frameworks/libraries
@@ -365,7 +366,8 @@ dan WER M2 dari 25,8% ke 12,1%.
 M1 butuh sekitar 56 ms untuk merespons setelah pengguna berhenti bicara. Angka ini jauh di bawah kisaran
 100–200 ms yang umumnya sudah terasa instan. Di aplikasi, pengguna masih harus menunggu jeda diam 700 ms
 sebelum ucapan ditutup, dan WASM yang jalan di satu thread lebih lambat dari onnxruntime native. Latensi di
-browser: **[ISI: median dari tab Riwayat pada perangkat uji]**.
+browser Chrome 158 di laptop yang sama adalah 76 ms (median 11 perintah, rentang 40–86 ms), termasuk NLU.
+Delapan dari sepuluh perintah uji dikenali benar seluruhnya. Rinciannya ada di `DOKUMENTASI_WEB.md` bagian 5.
 
 ### Error analysis
 - **Barang yang paling sering terlewat** (dari 80 rekaman uji):

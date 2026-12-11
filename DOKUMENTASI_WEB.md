@@ -74,8 +74,7 @@ Web dijalankan di laptop dengan Node.js v24.18.0 dan Vite 7.
   dari g2p_id: 93 pola (67 di antaranya untuk barang dan nama lainnya) dan 7 pasangan fonem berbiaya murah.
 - `npm run cek-nlu` membandingkan NLU JavaScript dengan NLU Python pada 400 rekaman. Hasilnya 400 sama dan
   0 beda, jadi akurasi dari evaluasi berlaku juga untuk aplikasi.
-- Di dev server lokal, kalimat seperti "Tolong catat susu dan telur", "Telur sudah diambil", dan "Batal beli
-  susu" dicoba di Chrome. Hasil percobaan: [ISI].
+- Di dev server lokal, web berjalan dan model berhasil dimuat di Chrome.
 - Build produksi (`npm run build`) selesai tanpa error: ya.
 
 Berkas `web/public/sherpa/`, `web/public/nlu_patterns.json`, dan `web/package-lock.json` di-commit ke repo.
@@ -94,6 +93,30 @@ Proyek Vercel dibuat dari repo GitHub `Asisten-Belanja-Dapur`.
 | Environment variable | `VITE_MODEL_DATA_URL` berisi alamat `.data` di bagian 2 |
 | Branch produksi | `main` |
 | URL produksi | https://asisten-belanja-dapur.vercel.app |
+
+## 5. Uji di situs produksi
+
+Setelah deploy, situs produksi dicoba di laptop yang sama (Intel Core i7-13620H, RAM 16 GB, Windows 11) dengan
+Chrome 158.0.8127.108. Sebelum mencoba, model lama di penyimpanan browser dihapus lewat Pengaturan, riwayat
+dikosongkan, dan pengaturan dibiarkan bawaan (jeda diam 700 ms, sensitivitas sedang). Lama unduhan model
+pertama: [ISI].
+
+| No | Ucapan | Hasil | Latensi |
+|---|---|---|---|
+| 1 | "Tolong catat susu dan telur" | Tambah susu, telur (benar) | 76 ms |
+| 2 | "Telur sudah diambil" | Centang telur (benar) | 79 ms |
+| 3 | "Batal beli susu" | Hapus susu (benar) | 76 ms |
+| 4 | "Beli bawang merah, cabai, dan tomat" | Tambah cabai, tomat. Bawang merah terlewat (`b ə l i \| b a w a ŋ \| b ə r a \| ...`) | 47 ms |
+| 5 | "Tambahin tepung terigu sama mentega" | Tambah tepung terigu, mentega (benar) | 80 ms |
+| 6 | "Perlu sabun cuci piring dan tisu" | Tambah sabun cuci piring, tisu, dan telur. "Perlu" terdengar `t e l u`, sehingga telur ikut masuk | 40 ms |
+| 7 | "Bawang merah udah dapat" | Centang bawang merah (benar) | 86 ms |
+| 8 | "Tomat sudah diambil" | Centang tomat (benar) | 81 ms |
+| 9 | "Nggak jadi beli tisu" | Hapus tisu (benar) | 77 ms |
+| 10 | "Catat kangkung sama tahu" | Tambah kangkung, tahu (benar) | 42 ms |
+
+Delapan dari sepuluh perintah dikenali benar seluruhnya, termasuk ketiga kalimat utama. Riwayat juga mencatat
+satu entri "Tidak dikenali" (fonem `m e | l a i`, 40 ms) yang bukan perintah dari daftar di atas, kemungkinan
+potongan suara di antara dua perintah. Latensi 11 entri di Riwayat berkisar 40–86 ms dengan median 76 ms.
 
 Setiap push ke `main` memicu deployment baru. Nilai `VITE_MODEL_DATA_URL` dimasukkan ke kode saat build,
 jadi perubahan nilainya baru berlaku setelah deploy ulang.
@@ -114,11 +137,11 @@ jadi perubahan nilainya baru berlaku setelah deploy ulang.
 
 Latensi yang ditampilkan di tab Riwayat dihitung dari datangnya potongan audio terakhir sampai daftar
 selesai diperbarui (dekode akhir ditambah NLU), tanpa jeda diam. Di browser angkanya lebih besar dari
-56 ms di laptop, karena WASM jalan di satu thread dan lebih lambat dari onnxruntime native.
+56 ms di laptop (evaluasi dengan onnxruntime native), karena WASM jalan di satu thread dan ditambah waktu NLU.
 
 | Perangkat dan browser | Median latensi di tab Riwayat |
 |---|---|
-| [ISI] | [ISI] ms |
+| Laptop i7-13620H, Windows 11, Chrome 158.0.8127.108 | 76 ms (11 entri, 40–86 ms) |
 
 ## Batasan
 
